@@ -1,0 +1,1079 @@
+{
+  "labels": {
+    "analytic": [
+      "8",
+      "17",
+      "section.8"
+    ],
+    "derivative": [
+      "6",
+      "9",
+      "section.6"
+    ],
+    "intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "ms": [
+      "12",
+      "24",
+      "section.12"
+    ],
+    "pass": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "pressure": [
+      "9",
+      "17",
+      "section.9"
+    ],
+    "sel": [
+      "12.1",
+      "26",
+      "subsection.12.1"
+    ],
+    "simultaneous": [
+      "10",
+      "20",
+      "section.10"
+    ],
+    "spec": [
+      "7",
+      "10",
+      "section.7"
+    ],
+    "time": [
+      "5",
+      "7",
+      "section.5"
+    ],
+    "torus": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "ueD1000": [
+      "11.1",
+      "24",
+      "section*.135"
+    ],
+    "ueD1005": [
+      "11.1",
+      "24",
+      "section*.136"
+    ],
+    "ueD1007": [
+      "11.1",
+      "24",
+      "section*.137"
+    ],
+    "ueD1017": [
+      "12",
+      "24",
+      "section*.138"
+    ],
+    "ueD1020": [
+      "F",
+      "25",
+      "section*.139"
+    ],
+    "ueD1025": [
+      "F",
+      "25",
+      "section*.140"
+    ],
+    "ueD1031": [
+      "12",
+      "25",
+      "section*.141"
+    ],
+    "ueD1033": [
+      "12",
+      "25",
+      "section*.142"
+    ],
+    "ueD1037": [
+      "12",
+      "25",
+      "section*.143"
+    ],
+    "ueD1042": [
+      "12",
+      "25",
+      "section*.144"
+    ],
+    "ueD1045": [
+      "12",
+      "25",
+      "section*.145"
+    ],
+    "ueD1054": [
+      "12",
+      "25",
+      "section*.146"
+    ],
+    "ueD1058": [
+      "12",
+      "25",
+      "section*.147"
+    ],
+    "ueD1060": [
+      "12",
+      "26",
+      "section*.148"
+    ],
+    "ueD1101": [
+      "16",
+      "26",
+      "section*.149"
+    ],
+    "ueD1102": [
+      "16",
+      "26",
+      "section*.150"
+    ],
+    "ueD1103": [
+      "12.1",
+      "26",
+      "section*.151"
+    ],
+    "ueD1104": [
+      "12.1",
+      "27",
+      "section*.152"
+    ],
+    "ueD1105": [
+      "12.1",
+      "27",
+      "section*.153"
+    ],
+    "ueD1106": [
+      "12.1",
+      "27",
+      "section*.154"
+    ],
+    "ueD1107": [
+      "12.1",
+      "27",
+      "section*.155"
+    ],
+    "ueD113": [
+      "1.1",
+      "2",
+      "section*.7"
+    ],
+    "ueD117": [
+      "1.2",
+      "2",
+      "section*.8"
+    ],
+    "ueD120": [
+      "B",
+      "2",
+      "section*.9"
+    ],
+    "ueD134": [
+      "2",
+      "3",
+      "section*.10"
+    ],
+    "ueD137": [
+      "1",
+      "3",
+      "section*.11"
+    ],
+    "ueD142": [
+      "2.1",
+      "3",
+      "section*.12"
+    ],
+    "ueD150": [
+      "2.1",
+      "3",
+      "section*.13"
+    ],
+    "ueD152": [
+      "2.1",
+      "3",
+      "section*.14"
+    ],
+    "ueD154": [
+      "2",
+      "3",
+      "section*.15"
+    ],
+    "ueD160": [
+      "2.1",
+      "3",
+      "section*.16"
+    ],
+    "ueD162": [
+      "2.1",
+      "4",
+      "section*.17"
+    ],
+    "ueD168": [
+      "2.2",
+      "4",
+      "section*.18"
+    ],
+    "ueD172": [
+      "2.2",
+      "4",
+      "section*.19"
+    ],
+    "ueD175": [
+      "3",
+      "4",
+      "section*.20"
+    ],
+    "ueD178": [
+      "2.2",
+      "4",
+      "section*.21"
+    ],
+    "ueD184": [
+      "2.3",
+      "4",
+      "section*.22"
+    ],
+    "ueD193": [
+      "2.3",
+      "4",
+      "section*.24"
+    ],
+    "ueD199": [
+      "3",
+      "5",
+      "section*.25"
+    ],
+    "ueD204": [
+      "3",
+      "5",
+      "section*.26"
+    ],
+    "ueD206": [
+      "3",
+      "5",
+      "section*.27"
+    ],
+    "ueD209": [
+      "4",
+      "5",
+      "section*.28"
+    ],
+    "ueD216": [
+      "3",
+      "5",
+      "section*.29"
+    ],
+    "ueD223": [
+      "3",
+      "5",
+      "section*.30"
+    ],
+    "ueD225": [
+      "3",
+      "5",
+      "section*.31"
+    ],
+    "ueD231": [
+      "3.1",
+      "5",
+      "section*.32"
+    ],
+    "ueD236": [
+      "3.1",
+      "6",
+      "section*.33"
+    ],
+    "ueD238": [
+      "3.1",
+      "6",
+      "section*.34"
+    ],
+    "ueD260": [
+      "3.1",
+      "6",
+      "section*.35"
+    ],
+    "ueD264": [
+      "3.1",
+      "6",
+      "section*.36"
+    ],
+    "ueD276": [
+      "4",
+      "6",
+      "section*.37"
+    ],
+    "ueD286": [
+      "4",
+      "7",
+      "section*.38"
+    ],
+    "ueD289": [
+      "6",
+      "7",
+      "section*.39"
+    ],
+    "ueD292": [
+      "4",
+      "7",
+      "section*.40"
+    ],
+    "ueD294": [
+      "4",
+      "7",
+      "section*.41"
+    ],
+    "ueD301": [
+      "4",
+      "7",
+      "section*.42"
+    ],
+    "ueD307": [
+      "5",
+      "7",
+      "section*.43"
+    ],
+    "ueD312": [
+      "5",
+      "7",
+      "section*.44"
+    ],
+    "ueD318": [
+      "5",
+      "7",
+      "section*.45"
+    ],
+    "ueD322": [
+      "5",
+      "7",
+      "section*.46"
+    ],
+    "ueD324": [
+      "5",
+      "8",
+      "section*.47"
+    ],
+    "ueD346": [
+      "5",
+      "8",
+      "section*.48"
+    ],
+    "ueD365": [
+      "5.1",
+      "8",
+      "section*.49"
+    ],
+    "ueD371": [
+      "5.1",
+      "8",
+      "section*.50"
+    ],
+    "ueD373": [
+      "5.1",
+      "9",
+      "section*.51"
+    ],
+    "ueD386": [
+      "8",
+      "9",
+      "section*.52"
+    ],
+    "ueD395": [
+      "6",
+      "9",
+      "section*.53"
+    ],
+    "ueD410": [
+      "6",
+      "9",
+      "section*.54"
+    ],
+    "ueD414": [
+      "6",
+      "10",
+      "section*.56"
+    ],
+    "ueD425": [
+      "7",
+      "10",
+      "section*.57"
+    ],
+    "ueD427": [
+      "7",
+      "10",
+      "section*.58"
+    ],
+    "ueD434": [
+      "9",
+      "10",
+      "section*.59"
+    ],
+    "ueD465": [
+      "7.1",
+      "11",
+      "section*.60"
+    ],
+    "ueD468": [
+      "10",
+      "11",
+      "section*.61"
+    ],
+    "ueD474": [
+      "7.1",
+      "11",
+      "section*.62"
+    ],
+    "ueD480": [
+      "7.1",
+      "11",
+      "section*.63"
+    ],
+    "ueD485": [
+      "7.1",
+      "11",
+      "section*.64"
+    ],
+    "ueD494": [
+      "7.2",
+      "11",
+      "section*.65"
+    ],
+    "ueD498": [
+      "7.2",
+      "11",
+      "section*.66"
+    ],
+    "ueD504": [
+      "11",
+      "12",
+      "section*.67"
+    ],
+    "ueD510": [
+      "7.2",
+      "12",
+      "section*.68"
+    ],
+    "ueD520": [
+      "7.3",
+      "12",
+      "section*.69"
+    ],
+    "ueD527": [
+      "7.3",
+      "12",
+      "section*.70"
+    ],
+    "ueD531": [
+      "7.3",
+      "12",
+      "section*.71"
+    ],
+    "ueD538": [
+      "7.3",
+      "13",
+      "section*.72"
+    ],
+    "ueD564": [
+      "7.4",
+      "13",
+      "section*.73"
+    ],
+    "ueD576": [
+      "7.4",
+      "13",
+      "section*.74"
+    ],
+    "ueD580": [
+      "7.4",
+      "13",
+      "section*.75"
+    ],
+    "ueD592": [
+      "7.5",
+      "14",
+      "section*.76"
+    ],
+    "ueD595": [
+      "13",
+      "14",
+      "section*.77"
+    ],
+    "ueD600": [
+      "7.5",
+      "14",
+      "section*.78"
+    ],
+    "ueD61": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "ueD630": [
+      "7.6",
+      "14",
+      "section*.79"
+    ],
+    "ueD632": [
+      "7.6",
+      "15",
+      "section*.80"
+    ],
+    "ueD64": [
+      "A",
+      "1",
+      "section*.2"
+    ],
+    "ueD644": [
+      "7.6",
+      "15",
+      "section*.81"
+    ],
+    "ueD655": [
+      "7.6",
+      "15",
+      "section*.82"
+    ],
+    "ueD661": [
+      "7.7",
+      "15",
+      "section*.83"
+    ],
+    "ueD663": [
+      "7.7",
+      "15",
+      "section*.84"
+    ],
+    "ueD677": [
+      "7.7",
+      "16",
+      "section*.85"
+    ],
+    "ueD69": [
+      "A",
+      "1",
+      "section*.3"
+    ],
+    "ueD694": [
+      "7.8",
+      "16",
+      "section*.86"
+    ],
+    "ueD700": [
+      "7.8",
+      "16",
+      "section*.87"
+    ],
+    "ueD719": [
+      "8",
+      "17",
+      "section*.89"
+    ],
+    "ueD72": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "ueD726": [
+      "8",
+      "17",
+      "section*.90"
+    ],
+    "ueD728": [
+      "8",
+      "17",
+      "section*.91"
+    ],
+    "ueD733": [
+      "8",
+      "17",
+      "section*.92"
+    ],
+    "ueD735": [
+      "8",
+      "17",
+      "section*.93"
+    ],
+    "ueD746": [
+      "C",
+      "17",
+      "section*.94"
+    ],
+    "ueD753": [
+      "9",
+      "17",
+      "section*.95"
+    ],
+    "ueD760": [
+      "9",
+      "18",
+      "section*.97"
+    ],
+    "ueD767": [
+      "9",
+      "18",
+      "section*.98"
+    ],
+    "ueD777": [
+      "9",
+      "18",
+      "section*.99"
+    ],
+    "ueD787": [
+      "9",
+      "18",
+      "section*.101"
+    ],
+    "ueD799": [
+      "9",
+      "19",
+      "section*.103"
+    ],
+    "ueD809": [
+      "9.1",
+      "19",
+      "section*.104"
+    ],
+    "ueD81": [
+      "1.1",
+      "2",
+      "section*.5"
+    ],
+    "ueD812": [
+      "2",
+      "19",
+      "section*.105"
+    ],
+    "ueD820": [
+      "9.1",
+      "19",
+      "section*.106"
+    ],
+    "ueD822": [
+      "9.1",
+      "19",
+      "section*.107"
+    ],
+    "ueD83": [
+      "1.1",
+      "2",
+      "section*.6"
+    ],
+    "ueD830": [
+      "9.1",
+      "20",
+      "section*.109"
+    ],
+    "ueD842": [
+      "10",
+      "20",
+      "section*.111"
+    ],
+    "ueD847": [
+      "10",
+      "20",
+      "section*.112"
+    ],
+    "ueD870": [
+      "10",
+      "20",
+      "section*.113"
+    ],
+    "ueD879": [
+      "10.1",
+      "21",
+      "section*.114"
+    ],
+    "ueD883": [
+      "10.1",
+      "21",
+      "section*.115"
+    ],
+    "ueD886": [
+      "D",
+      "21",
+      "section*.116"
+    ],
+    "ueD895": [
+      "3",
+      "21",
+      "section*.117"
+    ],
+    "ueD906": [
+      "10.1",
+      "21",
+      "section*.118"
+    ],
+    "ueD913": [
+      "10.1",
+      "21",
+      "section*.119"
+    ],
+    "ueD915": [
+      "10.1",
+      "21",
+      "section*.120"
+    ],
+    "ueD917": [
+      "10.1",
+      "22",
+      "section*.121"
+    ],
+    "ueD921": [
+      "10.1",
+      "22",
+      "section*.122"
+    ],
+    "ueD927": [
+      "10.1",
+      "22",
+      "section*.124"
+    ],
+    "ueD940": [
+      "15",
+      "22",
+      "section*.125"
+    ],
+    "ueD943": [
+      "10.2",
+      "22",
+      "section*.126"
+    ],
+    "ueD953": [
+      "3",
+      "22",
+      "section*.127"
+    ],
+    "ueD964": [
+      "11",
+      "23",
+      "section*.128"
+    ],
+    "ueD967": [
+      "E",
+      "23",
+      "section*.129"
+    ],
+    "ueD972": [
+      "E",
+      "23",
+      "section*.130"
+    ],
+    "ueD977": [
+      "E",
+      "23",
+      "section*.131"
+    ],
+    "ueD981": [
+      "11",
+      "23",
+      "section*.132"
+    ],
+    "ueD989": [
+      "11",
+      "23",
+      "section*.133"
+    ],
+    "ueD998": [
+      "11.1",
+      "24",
+      "section*.134"
+    ],
+    "volume": [
+      "11",
+      "23",
+      "section.11"
+    ],
+    "words": [
+      "4",
+      "6",
+      "section.4"
+    ]
+  },
+  "pdf": "63b75c32e10ee0ea014b04ba065b3a7637ce0ed638f6b6216174ead05fbc4c83",
+  "review": {
+    "items": {
+      "70:D_{i+1}": {
+        "reason": "The next rational scale factor in the sequence tending to one.",
+        "row": 215
+      },
+      "70:I_{n+k}": {
+        "reason": "Conditional information using n plus k entries of the past.",
+        "row": 287
+      },
+      "70:K_b": {
+        "reason": "The prescribed subset indexed by the second reciprocal parameter.",
+        "row": 246
+      },
+      "70:M_1": {
+        "reason": "First member of the output word length sequence.",
+        "row": 162
+      },
+      "70:P_2": {
+        "reason": "Second prescribed pressure in the binary shift counterexample.",
+        "row": 236
+      },
+      "70:V_{i+1}": {
+        "reason": "The next set of admissible input words in this inverse system.",
+        "row": 149
+      },
+      "70:W^\\delta_1": {
+        "reason": "The time one map of the parameter dependent horizontal field.",
+        "row": 303
+      },
+      "70:Y_j": {
+        "reason": "The permitted concatenation space at level j in the same intersection.",
+        "row": 180
+      },
+      "70:\\C": {
+        "reason": "The source macro expands to the smoothness class shown in the table.",
+        "row": 5
+      },
+      "70:\\Phi_1": {
+        "reason": "This denotes the time one map of the indexed flow.",
+        "row": 6
+      },
+      "70:\\Psi_1": {
+        "reason": "This is the smooth realization flow at time one.",
+        "row": 26
+      },
+      "70:\\Psi_s": {
+        "reason": "This is the smooth realization flow at time s.",
+        "row": 26
+      },
+      "70:\\R^2": {
+        "reason": "The Cartesian square of the recorded real coordinate line occurs in the torus presentation.",
+        "row": 62
+      },
+      "70:\\W_{n+1}": {
+        "reason": "The subsequent family is obtained by applying the same permutation rule once more.",
+        "row": 95
+      },
+      "70:\\Z^2": {
+        "reason": "The Cartesian square of the recorded integer lattice occurs in the torus presentation.",
+        "row": 62
+      },
+      "70:\\bar\\bari": {
+        "reason": "Applying the same partner operation twice returns the original letter.",
+        "row": 65
+      },
+      "70:\\bara": {
+        "reason": "The barred letter paired with the first alphabet representative is part of the involution.",
+        "row": 65
+      },
+      "70:\\barb": {
+        "reason": "Partner of the second alphabet representative under the given involution.",
+        "row": 65
+      },
+      "70:\\barc": {
+        "reason": "Partner of the third alphabet representative under the given involution.",
+        "row": 65
+      },
+      "70:\\bard": {
+        "reason": "Partner of the fourth alphabet representative under the given involution.",
+        "row": 65
+      },
+      "70:\\barw_k": {
+        "reason": "This is the symbol paired with the letter in position k, forbidden at the following position.",
+        "row": 65
+      },
+      "70:\\eps_1": {
+        "reason": "First member of the chosen sequence of error tolerances.",
+        "row": 148
+      },
+      "70:\\eta_j": {
+        "reason": "The comparison error for the two matrices with level j.",
+        "row": 153
+      },
+      "70:\\fc": {
+        "reason": "The command typesets a figure caption and introduces no mathematical notation.",
+        "row": 0
+      },
+      "70:\\phi^0": {
+        "reason": "The initial member of the smooth family is explicitly identified in the row as the parameter-zero flow. Its time maps are specialized at the same parameter.",
+        "row": 291
+      },
+      "70:\\sigma^m": {
+        "reason": "This denotes m successive applications of the left shift.",
+        "row": 67
+      },
+      "70:\\xi_{\\nu_p}": {
+        "reason": "Output law corresponding to the input measure indexed by p.",
+        "row": 137
+      },
+      "70:a_{s^-}": {
+        "reason": "The number from the parent word in the tree recursion.",
+        "row": 208
+      },
+      "70:b^{-n}": {
+        "reason": "The reciprocal power of the expansion factor gives the two sided cylinder length scale.",
+        "row": 283
+      },
+      "70:b_{x|n}": {
+        "reason": "Upper bound for the prefix of the point x of length n.",
+        "row": 208
+      },
+      "70:d_{i+1}": {
+        "reason": "The scaled cost rate of a parent type at the next level.",
+        "row": 150
+      },
+      "70:e^{-t}": {
+        "reason": "The probability threshold is the exponential of the negative information threshold.",
+        "row": 288
+      },
+      "70:e^{\\mathrmi\\lambdaS_mr}": {
+        "reason": "The eigenfunction phase over m crossings uses the accumulated roof defined here.",
+        "row": 116
+      },
+      "70:h_\\nu": {
+        "reason": "This is the same measure entropy evaluated at the shift law nu.",
+        "row": 9
+      },
+      "70:h_\\xi": {
+        "reason": "The measure entropy of the output law xi for the shift.",
+        "row": 9
+      },
+      "70:h_{\\mu_p}": {
+        "reason": "Measure entropy evaluated at the invariant probability indexed by p in Theorem B.",
+        "row": 9
+      },
+      "70:l": {
+        "reason": "A left alignment marker in the centered display or array preamble has no independent mathematical meaning.",
+        "row": 0
+      },
+      "70:m_0": {
+        "reason": "The same crossing map at zero perturbation parameter.",
+        "row": 298
+      },
+      "70:n_j": {
+        "reason": "The word length at index j in the same input word sequence.",
+        "row": 149
+      },
+      "70:n_{i+1}": {
+        "reason": "The input block length at the next step of this construction.",
+        "row": 149
+      },
+      "70:p_j": {
+        "reason": "The endpoint of the chosen path is the same marked torus point family indexed by j. Later level vectors have their own entry.",
+        "row": 70
+      },
+      "70:p_{i+1}": {
+        "reason": "The next probability vector in the compatible sequence for the connecting matrices.",
+        "row": 157
+      },
+      "70:q_{n+1}": {
+        "reason": "This is the cardinality at the next level of the word construction.",
+        "row": 95
+      },
+      "70:r_j": {
+        "reason": "The same roof length family is evaluated at letter j.",
+        "row": 86
+      },
+      "70:t_1": {
+        "reason": "First prescribed inverse temperature in the binary shift counterexample.",
+        "row": 236
+      },
+      "70:t_2": {
+        "reason": "Second prescribed inverse temperature in the binary shift counterexample.",
+        "row": 236
+      },
+      "70:t_{i+1}": {
+        "reason": "The vector approximating the required averages at the next word level.",
+        "row": 222
+      },
+      "70:target-row-100@ueD276": {
+        "reason": "The six positions and four ternary choices with a disjoint reversed family give length six and twice three to the fourth choices.",
+        "row": 100
+      },
+      "70:target-row-10@ueD64": {
+        "reason": "Real time is quantified in Theorem A. The variable probability is bound by the set builder in that display.",
+        "row": 10
+      },
+      "70:target-row-112@ueD318": {
+        "reason": "The upright imaginary unit is in the eigenfunction equation immediately following this anchor.",
+        "row": 112
+      },
+      "70:target-row-193@ueD661": {
+        "reason": "This upright imaginary unit occurs inside the exponential in the eigenfunction equation after the label.",
+        "row": 193
+      },
+      "70:target-row-236@ueD842": {
+        "reason": "Both values of the inverse temperature are specified here, followed by both pressures and the two singleton faces in the display.",
+        "row": 236
+      },
+      "70:target-row-241@ueD847": {
+        "reason": "The two axes labelled t and P are immediately below this two temperature example.",
+        "row": 241
+      },
+      "70:target-row-288@ueD1005": {
+        "reason": "The variable in the exponential tail estimate following the conditional information definition is a real threshold.",
+        "row": 288
+      },
+      "70:target-row-291@ueD1020": {
+        "reason": "The superscript is the family parameter, with the time subscript used in the displayed convergence formula.",
+        "row": 291
+      },
+      "70:target-row-303@ueD1045": {
+        "reason": "The indicated flow is generated by the symmetrized vector field constructed just after this label.",
+        "row": 303
+      },
+      "70:target-row-309@ueD1101": {
+        "reason": "Invariant laws, ergodic members and their closure use the definitions at the start of this proposition and in its second assertion.",
+        "row": 309
+      },
+      "70:target-row-319@ueD1106": {
+        "reason": "The parameters are chosen after fixing the moving points in the following paragraph.",
+        "row": 319
+      },
+      "70:target-row-5@ueD64": {
+        "reason": "The notation denotes smoothness of all orders in the quoted question and statement of Theorem A.",
+        "row": 5
+      },
+      "70:target-row-65@ueD206": {
+        "reason": "The alphabet and the double bar identity define the pairing of letters in the same sentence.",
+        "row": 65
+      },
+      "70:target-row-6@ueD64": {
+        "reason": "The family of maps is the flow in Theorem A. The indexed map occurs in its displayed invariance equation.",
+        "row": 6
+      },
+      "70:target-row-8@ueD64": {
+        "reason": "Pushforward of the Borel measure is the invariance condition in the display immediately following this label.",
+        "row": 8
+      },
+      "70:target-row-96@ueD276": {
+        "reason": "The word permutation is written in the sentence and the individual intervening spacers in the adjacent formula.",
+        "row": 96
+      },
+      "70:target-row-9@ueD64": {
+        "reason": "The entropy notation appears side by side in the equality in Theorem A immediately after the label.",
+        "row": 9
+      },
+      "70:u'": {
+        "reason": "The second word in the ordered pair of consecutive children.",
+        "row": 175
+      },
+      "70:w_1": {
+        "reason": "The first member of the permutation of the child words.",
+        "row": 96
+      },
+      "70:w_{q_n}": {
+        "reason": "The last member of that same permutation of child words.",
+        "row": 96
+      },
+      "70:z_b": {
+        "reason": "This is the phase corresponding to the spacer choice with middle letter b.",
+        "row": 196
+      }
+    },
+    "source": "d81d888a5532796f993b10afa11b3772debbe24d50df2e63ff7bbbf21198ea81"
+  },
+  "source": "d81d888a5532796f993b10afa11b3772debbe24d50df2e63ff7bbbf21198ea81",
+  "version": "1.0"
+}

@@ -1,0 +1,1600 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,tikz,booktabs}
+\usepackage{longtable,array}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdflinkmargin=0pt]{hyperref}
+\hypersetup{pdfauthor={Joshua Paik and Yitzchak Shmalo},pdftitle={Unique ergodicity and positive entropy in dimension four}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\linespread{1.048}\raggedbottom
+\setlength{\textfloatsep}{10pt plus 3pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\clubpenalty=5000\widowpenalty=5000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{C^\infty}
+\newcommand{\bt}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\htop}{h_{\rm top}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\pg}[1]{\hyperref[#1]{p.~\pageref*{#1}}}
+\definecolor{blueink}{RGB}{24,75,110}
+\definecolor{ember}{RGB}{164,62,18}
+\definecolor{jade}{RGB}{0,100,84}
+\tikzset{f/.style={>=Stealth,font=\small,line cap=round,line join=round},
+ patha/.style={draw=blueink,line width=1.1pt},
+ pathb/.style={draw=ember,line width=1.15pt},
+ go/.style={->,shorten >=1pt}}
+\newcommand{\fc}[1]{\par\smallskip\noindent\begin{minipage}{.94\linewidth}\small #1\end{minipage}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Unique ergodicity and positive entropy\\[3pt] in dimension four\par}
+\vspace{8pt}
+{\large Joshua Paik\footnote{Independent researcher.} \quad and \quad Yitzchak Shmalo\footnote{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}\par}
+\vspace{4pt}
+{\small 22 December 2026}
+\end{center}
+\begin{abstract}
+We construct a smooth flow on a closed connected four-manifold for which every nonzero time map is uniquely ergodic with positive entropy. Four is the least possible dimension for such a flow. On this same manifold we realize every nonempty compact metrizable Choquet simplex as the invariant probabilities of a smooth flow, with any prescribed bounded nonnegative affine upper semicontinuous entropy function. Smooth observables can simultaneously realize any finite list of continuous affine averages. We answer a question of Kucherenko and Quas in the negative when the prescribed sets are understood as sets of probability measures. We characterize the pressures and equilibrium sets that a continuous potential can realize simultaneously when the reciprocals of the positive inverse temperatures form a compact set. We approximate these flows by nonsingular Morse--Smale flows and prescribe limits of the measures on their closed orbits.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+Federico Rodriguez Hertz and Jana Rodriguez Hertz end their paper on cohomology-free systems with the following problem \cite[Problem 3]{RH}.
+\begin{quote}
+\itshape Find a uniquely ergodic $C^\infty$ system with positive entropy.
+\end{quote}
+\leavevmode\phantomsection\label{ueD61}Unique ergodicity refers here to the entire phase space. For a flow it means uniqueness among Borel probabilities invariant under every time map. We obtain uniqueness for each individual nonzero time as well.
+
+\begin{main}\label{A}
+\leavevmode\phantomsection\label{ueD64}There is a closed connected orientable smooth four-manifold $M$ with the following property. For every $H>0$ there is a nonsingular $\C$ flow $\Phi$ on $M$ and a probability $\mu$ such that, for every real $t\ne0$,
+\begin{equation}\label{eq:A}
+ \{\nu:(\Phi_t)_*\nu=\nu,\ \nu\text{ a probability}\}=\{\mu\},
+ \qquad \htop(\Phi_t)=h_\mu(\Phi_t)=|t|H .
+\end{equation}
+\leavevmode\phantomsection\label{ueD69}The flow is weakly mixing for $\mu$. Its recurrent points form a proper compact minimal set of zero Riemannian volume. There are no periodic orbits. No closed manifold of dimension less than four carries a uniquely ergodic smooth flow of positive entropy.
+\end{main}
+
+\leavevmode\phantomsection\label{ueD72}Here $\Phi_t$ is the time-$t$ map, $(\Phi_t)_*\nu$ is the pushforward of $\nu$ and $C^\infty$ means smooth of every order. We write $\htop$ for topological entropy and $h_\mu$ for measure entropy. The map $\Phi_1$ is a diffeomorphism isotopic to the identity. Small positive times give examples arbitrarily close to the identity in $\C$. The dimension bound concerns flows.
+
+The distinction between a uniquely ergodic subsystem and a uniquely ergodic map of the whole manifold is essential. In symbolic dynamics, positive entropy and unique ergodicity coexist \cite{HK}. B\'eguin, Crovisier and Le Roux \cite{BCL} construct minimal uniquely ergodic homeomorphisms of positive entropy on manifolds that admit a minimal uniquely ergodic homeomorphism and have dimension at least two. We ask whether the dynamics on the entire manifold can be smooth. Lin and Tian \cite{LT} realize a prescribed measure simplex on a minimal Cantor set of a smooth diffeomorphism, with fixed points outside. Even a single such point supplies another invariant probability. In our extension, orbits may pass repeatedly through the region outside the prescribed set. The passage itself prevents recurrence.
+
+The unique measure is singular and the flow is not minimal on $M$. Herman's conjecture \cite[Section 4.10]{Herman} requires minimality in addition to unique ergodicity and remains separate. The example lies outside the cohomology-free class of \cite{PS}.
+
+\subsection{How to exclude a second measure}
+
+\leavevmode\phantomsection\label{ueD81}We begin with a compact invariant set $K$ in a three-manifold $U$. On $K$ the dynamics already has the desired entropy. Add a height coordinate $z\in[-1,1]$. The height increases except on $K\times\{0\}$. We must still join the two ends of the cylinder. A point that reaches the top will return to the bottom, and a careless choice of the identification can create new invariant measures.
+
+\leavevmode\phantomsection\label{ueD83}Consider the orbits that reach the top in finite time. Describe each by the point $m$ at which it crosses height zero. These labels exhaust $U\setminus K$. Time reversal allows us to identify the top and bottom so that the next label is $Jm$, for a fixed-point-free involution $J$. After two passages the original label returns. We break this cycle by moving the next crossing from $Jm$ to a point $m'$ with $h(m')>h(Jm)$. Both crossings have $z=0$.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[f,x=.95cm,y=.95cm]
+\foreach \i in {0,7.6}{
+\draw[black!60] (\i,0) rectangle +(5.3,3.25);
+\draw[black!40,densely dashed] (\i,1.625)--+(5.3,0);
+\foreach \j in {1.72,1.8,2.14,2.2,2.55,2.59,2.96,3.01,3.42,3.48}
+ \fill[black] (\i+\j,1.625) circle(1.4pt);
+\node[above] at (\i+2.6,1.67){$K$};}
+\draw[patha,go] (.5,0) to[out=90,in=260] (1,1.625);
+\draw[patha,go] (1,1.625) to[out=80,in=270] (1.25,3.25);
+\draw[pathb,go] (4.05,0) to[out=90,in=260] (4.3,1.625);
+\draw[pathb,go] (4.3,1.625) to[out=80,in=270] (4.8,3.25);
+\fill[blueink] (1,1.625)circle(2pt)node[above left,inner sep=1.8pt,text=black]{$m$};
+\fill[ember] (4.3,1.625)circle(2pt)node[above right,inner sep=1.8pt,text=black]{$Jm$};
+\node at (2.65,-.49){$m\ \longmapsto\ Jm\ \longmapsto\ m$};
+\draw[patha,go] (8.1,0) to[out=90,in=260] (8.6,1.625);
+\draw[patha,go] (8.6,1.625) to[out=80,in=270] (8.85,3.25);
+\draw[black!45,dashed] (11.65,0) to[out=90,in=260] (11.9,1.625) to[out=80,in=270] (12.4,3.25);
+\draw[pathb,go] (12.25,0) to[out=90,in=260] (12.5,1.625);
+\draw[pathb,go] (12.5,1.625) to[out=80,in=270] (12.75,3.25);
+\draw[->,thick] (11.65,.06)--(12.23,.06);
+\fill[blueink] (8.6,1.625)circle(2pt)node[left,text=black]{$m$};
+\fill[ember] (12.5,1.625)circle(2pt)node[above left,inner sep=1.8pt,fill=white,text=black]{$m'$};
+\node at (10.25,-.49){$h(m')>h(Jm)=h(m)$};
+\end{tikzpicture}
+\fc{\textbf{Figure 1.} Two passages are superimposed in each panel. Left, reversal alone. Right, a displacement at the entrance changes the next passage. The dashed horizontal line marks the middle section. On the right, the dashed curve shows where the orbit would go without the displacement that moves the crossing to $m'$.}
+\end{figure}
+
+\leavevmode\phantomsection\label{ueD113}Choose a $J$-invariant function $h$ on $U$ whose critical points all belong to $K$. The new gluing displaces the next entrance so that the value at the new middle point increases strictly. Passage times can tend to infinity, so the displacement must extend smoothly even at entrances from which passage never finishes. We arrange this by slowing down a gradient field on the entrance section. The argument is given in Section~\ref{pass}.
+
+\subsection{Prescribing all invariant measures}
+
+\leavevmode\phantomsection\label{ueD117}Write $\mathcal M(T)$ for the invariant Borel probabilities of a map or flow $T$, with the weak topology. The next theorem uses the same geometric construction. Its symbolic part is independent of the example proving Theorem~\ref{A}.
+
+\begin{main}\label{B}
+\leavevmode\phantomsection\label{ueD120}Let $S$ be a nonempty compact metrizable Choquet simplex and $e:S\to[0,\infty)$ a bounded affine upper semicontinuous function. On the fixed $M$ of Theorem~\ref{A} there is a nonsingular $\C$ flow $\Psi$ and an affine homeomorphism $p\mapsto\mu_p$ from $S$ onto $\mathcal M(\Psi)$ such that, for every $t\ne0$,
+\[
+ \mathcal M(\Psi_t)=\mathcal M(\Psi),\qquad h_{\mu_p}(\Psi_t)=|t|e(p)\quad(p\in S).
+\]
+The flow is weakly mixing for every ergodic flow measure. All invariant probabilities have the same support, a proper minimal set of zero volume. There are no periodic orbits.
+\end{main}
+
+For instance the flow can have exactly two ergodic probabilities, of entropies $1$ and $2$. They have identical supports. The hypotheses on $(S,e)$ are necessary for smooth dynamics on compact manifolds, as explained in Section~\ref{spec}.
+
+Sections~\ref{pressure} and~\ref{simultaneous} treat smooth observables and the simultaneous prescription of equilibrium states. Section~\ref{volume} compares the Lyapunov exponents of the invariant measures with the growth of derivatives seen by Riemannian volume. Section~\ref{ms} gives the approximation by Morse--Smale flows.
+
+\section{A reversible passage}\label{pass}
+
+\leavevmode\phantomsection\label{ueD134}A point is recurrent if it returns arbitrarily close to itself at arbitrarily large positive times. Let $U$ be a closed connected smooth manifold of dimension at least two, with a free smooth involution $J$. Let $Y$ be a smooth vector field with $J_*Y=-Y$. Suppose that $K\subsetneq U$ is infinite, compact, invariant under $J$ and the flow of $Y$, and that $Y$ has no zeros on $K$.
+
+\begin{prop}\label{extend}
+\leavevmode\phantomsection\label{ueD137}The mapping torus $M_J=(U\times[-1,1])/\big((u,1)\sim(Ju,-1)\big)$ admits a nonsingular smooth flow which restricts on $K\times\{0\}$ to the flow of $Y$. Every recurrent point belongs to $K\times\{0\}$. Every invariant probability of the flow, or of any one nonzero time map, gives full measure to this set.
+\end{prop}
+
+\subsection{The middle section}
+
+\leavevmode\phantomsection\label{ueD142}On the cylinder take the smooth vector field
+\begin{equation}\label{eq:field}
+ \dot u=\chi(z)Y(u),\qquad \dot z=\rho(u,z).
+\end{equation}
+Here $\chi$ is nonnegative and even, equals one near zero and vanishes in collars of both ends. Take $\rho\ge0$ equal to one in the same collars, with
+\[
+ \rho^{-1}(0)=K\times\{0\},\qquad \rho(Ju,-z)=\rho(u,z).
+\]
+\leavevmode\phantomsection\label{ueD150}Such a function is obtained by summing nonnegative smooth bumps positive on a countable cover of the complement, with supports disjoint from the zero set and coefficients giving convergence in every smooth norm. Average under $(u,z)\mapsto(Ju,-z)$ and interpolate to one in the collars using a cutoff even in $z$. The field never vanishes. The indicated involution reverses the field, and uniqueness of solutions makes $K\times\{0\}$ invariant in both time directions.
+
+\leavevmode\phantomsection\label{ueD152}Let $D\subset U$ be the bottom coordinates of orbits reaching the top in finite positive time. Denote their top coordinates by $P(x)$ and their middle coordinates by $m(x)$. The following description is useful even for orbits with extremely long passage times.
+\begin{lemma}\label{mid}
+\leavevmode\phantomsection\label{ueD154}$D$ is open and $m:D\to U\setminus K$ is a diffeomorphism. The map $A=J\circ P$ is an involution of $D$ and
+\begin{equation}\label{eq:middle}
+ m(Ax)=Jm(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{ueD160}At $(v,0)$ with $v\notin K$, the height derivative is positive. Shortly afterwards the height is at least some $\eta>0$. On $U\times[\eta,1]$ the derivative has a positive lower bound. Thus the top is reached in finite time. The backward argument gives a finite hit at the bottom. Conversely every complete passage crosses the middle once and transversely, since a trajectory from the bottom cannot enter the invariant set in finite time. All three hits depend smoothly on the initial data by transversality. This proves the first assertion, with the inverse obtained by following a middle point backwards.
+
+\leavevmode\phantomsection\label{ueD162}Reverse the passage and apply $(u,z)\mapsto(Ju,-z)$. The resulting forward passage starts at $JP(x)$, crosses at $Jm(x)$ and ends at $Jx$. This gives \eqref{eq:middle} and $A^2=\id$.
+\end{proof}
+
+\subsection{A smooth displacement at the entrance}\label{drift}
+
+\leavevmode\phantomsection\label{ueD168}The quotient $Q=U/\langle J\rangle$ is a closed connected smooth manifold. Take a Morse function on $Q$. It has finitely many critical points. Move them by a diffeomorphism to distinct points in the image of $K$, which is infinite. Indeed in dimension at least two one can move the points successively along paths avoiding all other marked points, using smooth vector fields supported along the paths. Choose the targets disjoint from the original finite set. Compose the function with the inverse diffeomorphism and pull back by the covering $U\to Q$. We obtain a smooth function $h$ such that
+\[
+ h\circ J=h,\qquad dh(v)\ne0\quad(v\in U\setminus K).
+\]
+\leavevmode\phantomsection\label{ueD172}Consequently $g=h\circ m$ has no critical point in $D$ and $g\circ A=g$.
+
+\begin{lemma}\label{slow}
+\leavevmode\phantomsection\label{ueD175}There is a smooth vector field $W$ on $U$, zero off $D$, with $dg(W)>0$ on $D$. Its flow $W_s$ preserves $D$ for every finite $s$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{ueD178}Fix a metric. Take nonnegative $\C$ functions $\psi_i$ compactly supported in $D$ whose positive sets cover $D$. Extend $V_i=\psi_i\nabla g$ by zero. Choose $\eps_i>0$ so small that $\norm{\eps_i V_i}_{C^i(U)}\le2^{-i}$ for $i\ge1$. The series $W=\sum_i\eps_i V_i$ converges smoothly. At any point of $D$ at least one summand gives a strictly positive derivative of $g$ and none gives a negative one. Completeness follows from compactness. As $W_s$ fixes $U\setminus D$ pointwise and has inverse $W_{-s}$, it preserves $D$.
+\end{proof}
+
+\subsection{Closing up the cylinder}
+
+\begin{proof}[Proof of Proposition~\ref{extend}]
+\leavevmode\phantomsection\label{ueD184}Identify the top with the bottom by $G=W_1\circ J$. The field \eqref{eq:field} equals $\partial_z$ in both collars and descends smoothly. The bottom is now a global seam, transverse wherever it is met. Its first return has domain $D$ and satisfies
+\begin{equation}\label{strict}
+ R(x)=GP(x)=W_1(Ax)\in D,\qquad
+ g(Rx)-g(x)=\int_0^1 dg_{W_s(Ax)}(W)\,ds>0 .
+\end{equation}
+\leavevmode\phantomsection\label{ueD189}The positive iterates of a point in $D$ stay away from that point, since after the first iterate the values are at least $g(Rx)>g(x)$ and $g$ is continuous at $x$. A seam point outside $D$ has no forward return. A recurrent seam point would have arbitrarily late hits approaching it by adjusting each near-return time in a transverse flow box. These observations exclude every seam point from recurrence.
+
+A recurrent point stays recurrent along its orbit. If a complete orbit misses the seam, the height is nondecreasing on the entire orbit. At any point outside $K\times\{0\}$ it increases strictly, excluding recurrence. The reverse argument also applies. The return $R$ maps $D$ bijectively onto itself, so $g$ decreases strictly under $R^{-1}$ and seam points outside $D$ have no backward return. On orbits missing the seam, height decreases in reverse time off the invariant set. Poincar\'e recurrence gives the measure assertion.
+
+\leavevmode\phantomsection\label{ueD193}Finally, the map $(u,z)\mapsto(W_{-\theta(z)}u,z)$ from the $J$-gluing to the $G$-gluing is a diffeomorphism for a smooth $\theta$ equal to $-1$ near the bottom and $0$ near the middle and top. At the bottom it applies $W_1$ and at the top the identity. It fixes a neighborhood of the middle. Pull back the flow by this map.
+\end{proof}
+
+\section{Eight letters on a two-torus}\label{torus}
+
+\leavevmode\phantomsection\label{ueD199}We now fix $U$ and $J$ once and for all. Start with a toral automorphism $F$ and an affine involution $I$ of $\T^2=\R^2/\Z^2$,
+\[
+ Fv=Bv,\qquad B=\begin{pmatrix}3&4\\2&3\end{pmatrix},
+ \qquad I(x,y)=(x+1/2,-y).
+\]
+\leavevmode\phantomsection\label{ueD204}The eigenvalues of $B$ are $3\pm2\sqrt2$. Direct multiplication gives $IFI=F^{-1}$. The involution $I$ is free and so is $FI$. Indeed $Fv=Iv$ would give $2x+4y$ congruent to both $1/2$ and $0$ modulo one. Therefore every $F^j I$ is free, by conjugating $I$ or $FI$ by a power of $F$.
+
+\leavevmode\phantomsection\label{ueD206}Put $\A=\{a,\bar a,b,\bar b,c,\bar c,d,\bar d\}$ with $\bar{\bar i}=i$. Write $w_k$ for the letter at position $k$. The two-sided shift space $\Sigma$ consists of sequences with $w_{k+1}\ne\bar w_k$. Denote the left shift by $\sigma$ and the reversal by $(\iota w)_k=\overline{w_{-k}}$.
+
+\begin{lemma}\label{code}
+\leavevmode\phantomsection\label{ueD209}For some integer $N\ge2$ there is an embedding $\pi:\Sigma\to\T^2$ with
+\begin{equation}\label{equiv}
+ \pi\sigma=F^N\pi,\qquad \pi\iota=I\pi .
+\end{equation}
+The eight images of the time-zero cylinders lie in pairwise disjoint open balls interchanged in pairs by $I$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{ueD216}Choose distinct anchors $p_i$ in four pairs with $p_{\bar i}=Ip_i$. Choose $\delta>0$ so that the closed $\delta$-balls are disjoint and $2\delta(1+\norm B)<1$. Any sufficiently accurate bi-infinite pseudo-orbit $(x_j)$ has a unique orbit staying within $\delta$ of it. Indeed lift the small errors $e_j=x_{j+1}-Fx_j$ to $\R^2$ and split along the two eigenlines. For the restrictions $B_s,B_u$ define
+\[
+ v_j^s=-\sum_{\ell\ge0} B_s^\ell e_{j-1-\ell}^s,\qquad
+ v_j^u=\sum_{\ell\ge0} B_u^{-\ell-1} e_{j+\ell}^u.
+\]
+Put $v_j=v_j^s+v_j^u$. Then $v_{j+1}=Bv_j-e_j$ and $\sup_j|v_j|<\delta$ for small enough errors. Thus $x_j+v_j$ is an orbit. For two shadows their lifted differences have norm at most $2\delta$ and obey the exact linear recursion since the possible lattice error has norm below one. A bounded full linear orbit is zero.
+
+\leavevmode\phantomsection\label{ueD223}For each allowed directed pair $ij$, choose a path of $N$ steps from $p_i$ to $p_j$ with errors small enough even after multiplying by $\max(1,\norm{B^{-1}})$. A common $N\ge2$ works by mixing of $F$. Indeed Fourier characters give mixing since $\norm{(B^{\mathsf T})^n k}\to\infty$ for $0\ne k\in\Z^2$ by the irrational stable slope. Starting near $p_i$ and ending near $p_j$ after $N$ steps, replace the two endpoints by the anchors.
+
+\leavevmode\phantomsection\label{ueD225}Choose just one path per pair of directed edges $ij,\bar j\bar i$. These are distinct by admissibility. For the other path use its reverse followed by $I$, whose errors obey the indicated bound. Concatenate along $w$ with anchors at times $kN$. The unique shadow at zero defines $\pi(w)$. The series give continuity, disjoint anchor balls give injectivity, and uniqueness gives both identities in \eqref{equiv}.
+\end{proof}
+
+\subsection{A suspension with a reversible clock}\label{roof}
+
+\leavevmode\phantomsection\label{ueD231}Write $L=F^N$ with the fixed $N$ of Lemma~\ref{code}. Let
+\[
+ U=(\T^2\times[-1/2,1/2])/\big((v,1/2)\sim(Lv,-1/2)\big),
+ \qquad J[v,s]=[Iv,-s].
+\]
+\leavevmode\phantomsection\label{ueD236}The identity $ILI=L^{-1}$ makes $J$ well defined. It reverses the vertical flow. It is free since a fixed point must lie at $s=0$ or at the seam, where the relevant involutions are $I$ and $LI$ using bottom coordinates. The matrix $B$ has determinant one. Moreover $I$ reverses the torus orientation and the sign change reverses the interval orientation. Thus both $U$ and $M=M_J$ are orientable. They are closed and connected.
+
+\leavevmode\phantomsection\label{ueD238}Assign positive numbers $r_i\ge1$ to the letters with $r_i=r_{\bar i}$. Choose a smooth nonnegative $I$-invariant function $\alpha$ on $\T^2$ equal to $r_i-1$ on a neighborhood of each corresponding compact cylinder image. This is possible by the disjoint balls of Lemma~\ref{code}. Let $\eta$ be an even smooth nonnegative function supported in $(-1/2,1/2)$ with integral one. Use on $U$ the field
+\begin{equation}\label{eq:clock}
+ Y=\frac{\partial_s}{1+\alpha(v)\eta(s)} .
+\end{equation}
+The denominator is one near the two ends. In particular the field is smooth and $J_*Y=-Y$. On a coded fiber the passage takes time $r_i$.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[f,x=.98cm,y=.85cm]
+\foreach \x/\t/\col in {0/{w_{-1}}/blueink,3/{w_0}/ember,6/{w_1}/jade}{
+ \fill[\col!7] (\x,0) rectangle +(2.15,2.3);
+ \draw[\col,thick] (\x,0)--+(2.15,0) (\x,2.3)--+(2.15,0);
+ \draw[\col,->,thick] (\x+1.075,.12)--(\x+1.075,2.18);
+ \node[fill=white,inner sep=2pt] at (\x+1.075,1.15) {$r_{\t}$};
+ \node[below] at (\x+1.075,-.03) {$\t$};}
+\foreach \x in {2.15,5.15}{\draw[->] (\x,2.3) ..controls +(.62,0) and +(-.62,0).. (\x+.85,0);}
+\node[anchor=west] at (8.75,2.3) {$s=1/2$};
+\node[anchor=west] at (8.75,1.15) {$J[v,s]=[Iv,-s]$};
+\node[anchor=west] at (8.75,0) {$s=-1/2$};
+\end{tikzpicture}
+\fc{\textbf{Figure 2.} Successive fibers have the same geometric height. The time spent in each depends on its letter. Reversal sends each fiber to its partner, interchanges top and bottom and reads the complemented word backwards.}
+\end{figure}
+
+\leavevmode\phantomsection\label{ueD260}For any infinite subshift $Z\subset\Sigma$ with $\iota Z=Z$ let
+\[
+ K_Z=\{[\pi(w),s]:w\in Z,\ -1/2\le s\le1/2\}.
+\]
+\leavevmode\phantomsection\label{ueD264}This is a compact proper invariant subset of $U$ and $JK_Z=K_Z$. Its flow is conjugate to the suspension of $(Z,\sigma)$ with roof $r(w)=r_{w_0}$. The vertical coordinate in units of time is $\int_{-1/2}^{s}(1+\alpha(v)\eta(u))\,du$.
+
+\begin{prop}\label{universal}
+Every such suspension occurs on the fixed four-manifold $M$ as an invariant set of a nonsingular smooth flow. Every invariant probability of that flow or of a nonzero time map is supported on the suspension.
+\end{prop}
+\begin{proof}
+Use Proposition~\ref{extend} with $K=K_Z$. In the four-manifold the suspension is contained in the middle hypersurface, hence has zero smooth volume.
+\end{proof}
+
+\section{Permutations with spacers}\label{words}
+
+\leavevmode\phantomsection\label{ueD276}Put $\B=\{b,\bar b,c,\bar c,d,\bar d\}$. Write $w^*$ for a finite word read backwards with each letter replaced by its partner. Let $\W_1$ consist of $au_1u_2u_3u_4a$ with $u_j\in\{b,c,d\}$ and their images under $*$. At step $n$ let $q_n$ be the number of words and $\ell_n$ their common length. Form $\W_{n+1}$ from every permutation $w_1,\ldots,w_{q_n}$ of $\W_n$, inserting arbitrary single letters from $\B$,
+\begin{equation}\label{concat}
+ w_1s_1w_2s_2\cdots s_{q_n-1}w_{q_n}.
+\end{equation}
+All words begin and end in $\{a,\bar a\}$, and no adjacent letters are partners. The families are closed under $*$. Reading at the specified block positions recovers the choices, so
+\begin{equation}\label{growth}
+ q_1=162,\quad \ell_1=6,\qquad q_{n+1}=q_n!\,6^{q_n-1},\quad
+ \ell_{n+1}+1=q_n(\ell_n+1).
+\end{equation}
+
+\leavevmode\phantomsection\label{ueD286}Let $Z_n$ be the set of all bi-infinite concatenations of words of $\W_n$ with one letter of $\B$ between neighbors, including all shifts. These nonempty compact sets decrease. Set $Z=\bigcap_n Z_n$. In particular $\iota Z=Z$. We use only the existence of block decompositions. Their uniqueness is immaterial.
+
+\begin{lemma}\label{strictZ}
+\leavevmode\phantomsection\label{ueD289}$Z$ is minimal and uniquely ergodic. Its invariant probability $\nu$ has $h_\nu(\sigma)>0$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{ueD292}Every word of $\W_n$ occurs in every point of $Z$ because every block of $\W_{n+1}$ contains it. Any finite word in the language of $Z$ also occurs inside some higher block. To see this, take $\ell_n$ larger than the word length. At level $n$ the word lies in one block or meets a spacer. In the latter case it is a subword of $u s v$ for two neighboring blocks $u,v\in\W_n$. For $u\ne v$, a level-$(n+1)$ permutation contains $usv$. For $u=v$, choose two different level-$(n+1)$ words, the first ending in $u$ and the second beginning in $u$. Place them consecutively at level $n+2$ with spacer $s$. In either case every level-$(n+3)$ word contains the desired subword. The occurrence therefore repeats with bounded gaps, proving minimality.
+
+\leavevmode\phantomsection\label{ueD294}For a word of length $k\le\ell_n$, average its internal occurrence counts over $\W_n$ and divide by $\ell_n+1$. In each aligned level-$(n+1)$ block these counts occur with precisely the stated weights when one includes a trailing spacer. At most $k$ starts per level-$n$ block are omitted. Taking a long interval gives an error at most $k/(\ell_n+1)$ plus two incomplete level-$(n+1)$ blocks divided by the interval length. Integrate these estimates against any invariant law. Let the interval length and then $n$ tend to infinity. All invariant laws agree on cylinders. Existence follows from compactness.
+
+Finally $q_n!\ge(q_n/e)^{q_n}$, so \eqref{growth} gives
+\[
+ \frac{\log q_{n+1}}{\ell_{n+1}+1}\ge
+ \frac{\log q_n}{\ell_n+1}-\frac1{\ell_n+1}.
+\]
+\leavevmode\phantomsection\label{ueD301}The sum of the losses is at most $2/7$. As all $q_n$ words persist, the word-count formula \cite{Wal} gives $\htop(\sigma|_Z)\ge(\log162-2)/7>0$. By the variational principle this is $h_\nu(\sigma)$.
+\end{proof}
+
+\section{Why every time works}\label{time}
+
+\leavevmode\phantomsection\label{ueD307}Choose the clock of \eqref{eq:clock} with
+\[
+ r_a=r_b=1,\qquad r_c=1+\sqrt2,\qquad r_d=1+\sqrt3,
+ \qquad r_{\bar i}=r_i .
+\]
+\leavevmode\phantomsection\label{ueD312}The suspension over $Z$ has a unique invariant probability $\mu$, given by the product of $\nu$ with length measure under the roof, normalized by $\int r\,d\nu$. Indeed invariance under short translations on interior rectangles forces the vertical conditionals to be length measure with a common transverse measure. Crossing the roof makes this measure shift invariant. The same description gives a bijection of ergodic laws for any strictly positive continuous roof on a compact subshift.
+
+\begin{lemma}\label{wm}
+The suspension flow on $(K_Z,\mu)$ is weakly mixing.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{ueD318}If $\lambda\ne0$ is an eigenfrequency, the corresponding eigenfunction would give a measurable $f$ of modulus one with
+\begin{equation}\label{eig}
+ f(\sigma w)=e^{\mathrm i\lambda r(w)} f(w)\qquad(\nu\text{-almost every }w).
+\end{equation}
+\leavevmode\phantomsection\label{ueD322}Indeed the modulus is constant by ergodicity. In time coordinates $u$ along a fiber, multiplying the eigenfunction by $e^{-i\lambda u}$ gives a function constant almost everywhere on the fiber by invariance under rational interior translations and Fubini. A fixed small translation across the roof gives \eqref{eig} on a positive-length interval on each fiber. This avoids evaluating an eigenfunction on a null section.
+
+\leavevmode\phantomsection\label{ueD324}Take a unit-modulus function $g$ of the coordinates $[-k,k]$ approximating $f$ arbitrarily well in $L^2(\nu)$, by density of cylinder functions and radial projection. Write $S_mr=\sum_{j=0}^{m-1}r\circ\sigma^j$. For \emph{every} $m\ge1$, \eqref{eig} implies
+\begin{equation}\label{upper}
+ \int |g\circ\sigma^m-e^{\mathrm i\lambda S_mr}g|^2\,d\nu\le4\norm{g-f}_2^2.
+\end{equation}
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[f,x=.91cm,y=.9cm]
+\foreach \x/\lab in {0/u,6/v}{
+\draw[fill=blueink!5] (\x,0) rectangle +(5.25,.82);
+\draw[draw=blueink,fill=blueink!15] (\x+1.05,0) rectangle +(1.45,.82);
+\node at (\x+1.775,.41) {$g$};
+\node at (\x+4.1,.41){$\lab$};
+\draw[patha] (\x+1.775,.88)--+ (0,.4);}
+\draw[ember,fill=ember!12] (5.25,0) rectangle +(0.75,.82);
+\node[ember,text=black] at (5.625,.41){$s$};
+\draw[<->,blueink] (1.775,1.16)--node[above,text=black]{$m=\ell_n+1$}(7.775,1.16);
+\draw[very thick,ember] (1.775,-.15)--(7.775,-.15);
+\node[below,ember,text=black] at (4.775,-.2){one freely chosen spacer};
+\end{tikzpicture}
+\fc{\textbf{Figure 3.} Two aligned observation windows stay inside their respective words. The time sum from the first center to the second contains the spacer exactly once.}
+\end{figure}
+
+\leavevmode\phantomsection\label{ueD346}Use $m=\ell_n+1$ with $\ell_n>2k$. In each pair of successive level-$n$ words inside \eqref{concat}, keep the $\ell_n-2k$ starting offsets whose windows lie inside both words. The two values of $g$ are fixed when we vary the intervening spacer. The phase changes by the factor $e^{\mathrm i\lambda r_s}$. Averaging the squared difference over the six choices gives at least the variance
+\[
+ V_\lambda=1-\left|\frac{1+e^{\mathrm i\lambda\sqrt2}+e^{\mathrm i\lambda\sqrt3}}3\right|^2>0 .
+\]
+Indeed equality to zero would require $\lambda\sqrt2$ and $\lambda\sqrt3$ both to be integer multiples of $2\pi$.
+
+Every level-$(n+2)$ block contains each level-$(n+1)$ word once. Thus the preceding average over the free spacer is exact on the selected offsets of each such block. Dropping all other nonnegative terms and counting one trailing spacer per large block gives
+\begin{equation}\label{lower}
+ \int |g\circ\sigma^m-e^{\mathrm i\lambda S_mr}g|^2\,d\nu
+ \ \ge\ \frac{(q_n-1)(\ell_n-2k)}{\ell_{n+1}+1}\,V_\lambda .
+\end{equation}
+To justify the integral, take long orbit averages of this cylinder function along any point in $Z$ and discard the two incomplete large blocks. Unique ergodicity gives the integral. We have used aligned copies only, with no frequency assumption about overlapping occurrences.
+
+For fixed $g$ the fraction in \eqref{lower} tends to one by \eqref{growth}. Now \eqref{upper} implies $V_\lambda\le4\norm{g-f}_2^2$ for every such approximation. This is impossible. The flow is ergodic and has no nonconstant eigenfunctions, which is weak mixing.
+\end{proof}
+
+\subsection{The flow, the time maps and dimension}\label{finish}
+\begin{proof}[Proof of Theorem~\ref{A}]
+\leavevmode\phantomsection\label{ueD365}Use Proposition~\ref{universal} with the subshift in Section~\ref{words} and the clock just constructed. Denote the resulting flow by $\phi$. Its only invariant probability is the suspension measure $\mu$. By Abramov's formula \cite{Ab},
+\begin{equation}\label{scale}
+ h_\mu(\phi_t)= |t|\,h_\nu(\sigma)\big/\!\int r\,d\nu .
+\end{equation}
+The right side is positive when $t\ne0$ by Lemma~\ref{strictZ}.
+
+\leavevmode\phantomsection\label{ueD371}Fix $t>0$. The map $\phi_t$ is ergodic for $\mu$ by Lemma~\ref{wm}. Indeed a nonzero mean-zero invariant vector in $L^2(M,\mu)$ would have a periodic orbit of period $t$ under the unitary flow. Its Fourier coefficients over one period would be eigenvectors. The constant coefficient vanishes by flow ergodicity and some other coefficient must be nonzero by Fourier uniqueness and strong continuity.
+
+\leavevmode\phantomsection\label{ueD373}If $\xi$ is any $\phi_t$-invariant probability, then $t^{-1}\int_0^t(\phi_s)_*\xi\,ds$ is flow invariant and therefore equals $\mu$. Each integrand is $\phi_t$-invariant. Ergodicity makes $\mu$ extreme among these probabilities, so the integrand equals $\mu$ almost everywhere. By weak continuity it does so at $s=0$. This proves uniqueness. Inversion handles $t<0$. Apply the variational principle and rescale by $\Phi_t=\phi_{tH/h_\mu(\phi_1)}$ to obtain \eqref{eq:A}.
+
+The suspension over a minimal subshift with positive bounded continuous roof is minimal. Its points are recurrent. Proposition~\ref{extend} excludes every other recurrent point. A periodic orbit would carry a probability of entropy zero, which is impossible.
+
+Finally any uniquely ergodic flow of positive entropy has no stationary point or periodic orbit. On a closed three-manifold this contradicts Lima and Sarig \cite[Theorem 1.1]{LS}, who give exponentially many closed orbits for a nonsingular smooth flow of positive topological entropy. In lower dimension take the product with the identity flow on a torus of complementary dimension to reach three. This preserves nonsingularity, positive entropy and absence of closed orbits, giving the same contradiction.
+\end{proof}
+
+\section{The derivative on the recurrent set}\label{derivative}
+
+In Theorem~\ref{A}, the height and the direction of the flow give two distinct neutral directions. The hyperbolicity in the other two directions survives the closing of the cylinder.
+
+\begin{prop}\label{lyap}
+\leavevmode\phantomsection\label{ueD386}Put $\Lambda=3+2\sqrt2$ and let $\nu$ be the law of Lemma~\ref{strictZ}. The Lyapunov exponents of $\Phi_1$ in Theorem~\ref{A}, with multiplicities, are
+\[
+ -\frac{HN\log\Lambda}{h_\nu(\sigma)},\qquad 0,\qquad 0,\qquad
+ \frac{HN\log\Lambda}{h_\nu(\sigma)} .
+\]
+\end{prop}
+\begin{proof}
+Along $K_Z\times\{0\}$ all first derivatives of $\rho$ vanish since $\rho$ attains its minimum there. Also $\chi$ is constant near zero. The derivative therefore splits as the derivative of the horizontal flow and the identity on the height line. The change of gluing in Proposition~\ref{extend} is the identity near that set.
+
+\leavevmode\phantomsection\label{ueD395}In the suspension, the speed in \eqref{eq:clock} is locally constant in the two torus variables along each coded fiber. Between crossings the base coordinates do not change and variations of those coordinates do not change the travel time to first order. At a crossing the base derivative is $B^N$. The flow direction has exponent zero by the upper and lower bounds on the speed. Up to bounded changes of coordinates at the ends of a segment, the two transverse factors after $m$ crossings are $\Lambda^{\pm Nm}$. The ergodic theorem gives crossing frequency $1/\int r\,d\nu$ in the original clock. Rescaling as in Theorem~\ref{A} gives the formula.
+\end{proof}
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[f,x=1.02cm,y=.93cm]
+\draw[->] (-5.5,0)--(5.7,0)node[right]{$\lambda$};
+\fill[blueink] (-4,0)circle(2.5pt) node[above=4pt,text=black]{$-\gamma$};
+\fill[ember] (4,0)circle(2.5pt) node[above=4pt,text=black]{$+\gamma$};
+\draw[fill=jade!25,jade,thick] (0,0)circle(4pt);
+\fill[jade] (0,0)circle(1.55pt);
+\node[above=5pt] at (0,0){$0$ (twice)};
+\node[below=5pt] at (-4,0){stable line};
+\node[below=5pt] at (0,0){flow and height};
+\node[below=5pt] at (4,0){unstable line};
+\end{tikzpicture}
+\fc{\leavevmode\phantomsection\label{ueD410}\textbf{Figure 4.} The axis marked $\lambda$ records Lyapunov exponents. They sum to zero. The positive exponent $\gamma$ is inherited from the torus automorphism with the clock conversion in Proposition~\ref{lyap}.}
+\end{figure}
+
+\paragraph{Uniform time averages.}
+\leavevmode\phantomsection\label{ueD414}For every continuous $f$ on $M$ and every fixed $t\ne0$ one has
+\[
+ \lim_{n\to\infty}\sup_{x\in M}
+ \left|\frac1n\sum_{j=0}^{n-1} f(\Phi_{jt}x)-\int f\,d\mu\right|=0 .
+\]
+Indeed every weak limit along a sequence of empirical measures with varying starting points is $\Phi_t$-invariant. This also holds uniformly in $t$ on compact subsets of $\R\setminus\{0\}$ by passing to a convergent subsequence of times and using continuity. In particular, orbits from the complement spend asymptotically full time in every neighborhood of the suspension. The proof required no bound on the time needed to cross the cylinder.
+
+
+\section{Realizing the entire simplex}\label{spec}
+
+\leavevmode\phantomsection\label{ueD425}We turn to Theorem~\ref{B}. For a continuous map of a compact metric space the invariant probabilities form a nonempty compact metrizable Choquet simplex by ergodic decomposition, and entropy is affine. For a smooth map on a closed manifold the entropy is bounded by the Lipschitz estimate and is upper semicontinuous as a function of the measure by Newhouse's theorem \cite{New}. The same conditions hold for a smooth flow, by ergodic decomposition for the flow and restriction of the entropy function of its time-one map. Thus Theorem~\ref{B} gives a converse for the pair consisting of the simplex and its entropy function.
+
+\leavevmode\phantomsection\label{ueD427}By Downarowicz and Serafin \cite[Theorem 1]{DS}, in the form recorded in \cite[Lemma 2.1]{LT}, there is an infinite minimal two-sided subshift $X$ on a finite alphabet, and an affine homeomorphism $p\mapsto\nu_p$ of $S$ onto its shift-invariant probabilities, with
+\[
+ h_{\nu_p}(\sigma_X)=e(p).
+\]
+Simply taking the union of a copy of $X$ and its reflection could double the number of ergodic measures. A constant suspension roof would also produce extra measures for certain time maps. We address both problems at the level of finite words.
+
+\begin{prop}\label{recode}
+\leavevmode\phantomsection\label{ueD434}There exist a number $\beta>0$, an infinite minimal $\iota$-invariant subshift $Z\subset\Sigma$, and an affine homeomorphism $\nu\mapsto\xi_\nu$ of $\mathcal M(\sigma_X)$ onto $\mathcal M(\sigma|_Z)$ such that
+\[
+ h_{\xi_\nu}(\sigma)=\beta h_\nu(\sigma_X).
+\]
+For the roof $r_a=r_b=1$, $r_c=1+\sqrt2$, $r_d=1+\sqrt3$, $r_{\bar j}=r_j$, the mean roof is independent of $\nu$ and the suspension of each ergodic law is weakly mixing.
+\end{prop}
+
+We will use the inverse limit of finite simplices obtained from the input word distributions. Each point of this limit will give exactly one output law. This lets us impose reversal symmetry within each type of word, while keeping the probability of each type prescribed.
+
+The main issue is to control the number and order of words separately. The number determines the entropy. The order must make two adjacent words nearly independent even after the intervening spacer is specified. The construction occupies Sections~\ref{cost}--\ref{pairproof}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{10.65cm}@{}}
+\toprule
+Notation & Meaning at level $i$\\
+\midrule
+$V_i,\ n_i$ & Input words in $X$ and their length.\\
+$A_i,\ B_i$ & Subword frequencies and a positive rational approximation.\\
+$p_i(w)$ & Probability of type $w\in V_i$ at an aligned word start.\\
+$q_i(w)$ & Number of individual output words of type $w$.\\
+$M_i,\ T_i$ & Length including one final spacer, and roof time excluding it.\\
+$k_i$ & Number of children in one parent, $M_{i+1}/M_i$.\\
+$\pi_v$ & Individual child distribution in a parent of type $v\in V_{i+1}$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A subadditive description length}\label{cost}
+
+\leavevmode\phantomsection\label{ueD465}Write $H_\nu(n)$ for the Shannon entropy of the $n$-block distribution of $\nu$ in natural units. We require a cost assigned to individual words which works simultaneously for all invariant measures.
+
+\begin{lemma}\label{compress}
+\leavevmode\phantomsection\label{ueD468}On the words of $X$ there are costs $0\le c(w)\le C|w|$, subadditive under concatenation, such that for each invariant probability $\nu$,
+\begin{equation}\label{codelim}
+ \lim_{n\to\infty}\frac1n\int c(x_{[0,n)})\,d\nu(x)= h_\nu(\sigma_X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{ueD474}Use a prefix-free binary description of nonempty words. A leaf starts with a zero. Give the word length $n$ and a block size $1\le k\le n$ by writing the number of binary digits of each in unary with a terminator, then its digits. For $m=\lfloor n/k\rfloor$ record the histogram $(a_u)$ of the first $m$ consecutive disjoint $k$-blocks, in a fixed order of the possible blocks. Each count uses $\lceil\log_2(n+1)\rceil$ bits. Give the rank of the list of blocks among lists with that histogram, using
+\[
+ \left\lceil\log_2\left(m!\big/\prod_u a_u!\right)\right\rceil
+\]
+bits. Encode the remaining letters in a fixed-width code. An internal node starts with a one, then gives two such trees whose outputs are concatenated. Every tree can be decoded with its own endpoint.
+
+\leavevmode\phantomsection\label{ueD480}Let $c(w)=(1+L(w))\log 2$ where $L(w)$ is the least bit length of any description of $w$. Set $c(\varnothing)=0$. The extra bit pays for the internal node when joining two descriptions. The choice $k=1$ gives a linear bound. Choosing one shortest description per word gives a prefix-free code, so the expected cost dominates $H_\nu(n)$ by the coding inequality.
+
+For fixed $k$, the log of the multinomial coefficient is at most $m$ times the entropy of $(a_u/m)_u$. The expected frequency vector is the $k$-block law by stationarity, without independence. Concavity therefore bounds the expected cost by $mH_\nu(k)+O_k(\log(n+1))$. Divide by $n$, let $n$ tend to infinity, then take the infimum over $k$. The entropy-rate formula \cite{Wal} proves \eqref{codelim}.
+\end{proof}
+
+\leavevmode\phantomsection\label{ueD485}Choose $\eps_i=2^{1-i}\eps_1>0$ and $\beta>0$ so small that $\beta C+2\eps_1<(\log 2)/4$. Let $V_i$ be the language of $X$ at length $n_i$, and set
+\[
+ d_i(w)=\beta c(w)/n_i\qquad(w\in V_i).
+\]
+Choose $n_1$ with $|V_1|\ge2$, then $n_{i+1}>2n_i$ so that $2\beta C n_i/n_{i+1}<\eps_i/32$. The numbers $d_i(w)$ will determine how many words the output needs for each type $w$.
+
+\subsection{An inverse limit with positive incidence matrices}
+
+\leavevmode\phantomsection\label{ueD494}Let $\Delta(V)$ denote the probability vectors on $V$. The column of $A_i:\Delta(V_{i+1})\to\Delta(V_i)$ at $v$ is the frequency distribution of \emph{all} consecutive $n_i$-letter subwords of $v$. Partition $v$ into disjoint $n_i$-blocks with a prefix and suffix of length below $n_i$. Summing the cost bound for all $n_i$ offsets counts each possible full block once. Since costs are nonnegative, this gives
+\[
+ d_{i+1}(v)\le\sum_w A_i(w,v)d_i(w)+2\beta C n_i/n_{i+1}.
+\]
+\leavevmode\phantomsection\label{ueD498}Approximate $A_i$ by a column stochastic rational matrix $B_i$ with strictly positive entries and distinct columns. This is possible because $|V_i|\ge2$. Take the column $\ell^1$ errors at most $\eta_i$, where $\sum_i\eta_i<\infty$ and $\beta C\eta_i<\eps_i/32$. Consequently
+\begin{equation}\label{inc}
+ d_{i+1}(v)\le\sum_w B_i(w,v)d_i(w)+\eps_i/16.
+\end{equation}
+
+\begin{lemma}\label{invlim}
+\leavevmode\phantomsection\label{ueD504}The inverse limit of $p_i=B_i p_{i+1}$, $p_i\in\Delta(V_i)$, is affinely homeomorphic to $\mathcal M(\sigma_X)$. Corresponding sequences and measures satisfy
+\begin{equation}\label{newlim}
+ \lim_i \sum_w p_i(w)d_i(w)=\beta h_\nu(\sigma_X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{ueD510}First use $A_i$. The $n_i$-marginals of any stationary law are compatible. Conversely, let $(a_i)$ be compatible. For $j>i$, sample an $n_j$-word with law $a_j$, then choose successive subwords down to level $i$. The starting offset is a sum of independent uniform variables on $\{0,\ldots,n_{\ell+1}-n_\ell\}$, $i\le\ell<j$. Its distribution and its translate by one differ in total variation by at most $1/(n_j-n_{j-1}+1)$ by convolution with the last uniform law.
+
+Hence the prefix and suffix of length $n_i-1$ under $a_i$ have this same bound on their distance. Let $j\to\infty$. They agree, so the law of each shorter window is independent of position. In particular $A_i a_{i+1}$ is the prefix marginal. The consistent distributions determine a shift-invariant law supported on $X$, since every forbidden word has probability zero. Compactness gives the homeomorphism.
+
+For a $B$-compatible sequence $p$, put $a_i=\lim_{j\to\infty}A_i\cdots A_{j-1}p_j$. Successive approximants differ by at most $\eta_j$ in $\ell^1$ by contraction. The convergence is uniform, giving a continuous affine map, and $\norm{a_i-p_i}_1\le\sum_{j\ge i}\eta_j$. Interchanging the two systems gives the inverse. Indeed two compatible sequences in the same system that approach each other at infinity coincide by contraction. Now use $0\le d_i\le\beta C$ and \eqref{codelim}.
+\end{proof}
+
+\subsection{Reversible words of prescribed multiplicities}\label{types}
+
+\leavevmode\phantomsection\label{ueD520}Each $w\in V_i$ will index a disjoint family of $q_i(w)$ output words of length $M_i-5$ in the eight-letter alphabet. Each family is closed under $*$ and every word begins and ends with $a$ or $\bar a$. With $M_i$ chosen sufficiently large we can take even integers $q_i(w)$ with
+\begin{equation}\label{sizes}
+ \left|\frac{\log q_i(w)}{M_i}-d_i(w)-\eps_i\right|<\frac{\eps_i}{32},
+ \qquad \frac{\log |V_i|}{M_i}<\frac{\eps_i}{32}.
+\end{equation}
+Start with $M_1\ge 8$ large. Take distinct words in $a,b$ starting and ending with $a$ and their images under $*$. There is room since $\beta C+2\eps_1<(\log 2)/4$ and there are $2^{M_1-7}$ unbarred choices.
+
+\leavevmode\phantomsection\label{ueD527}Given level $i$, set $M_{i+1}=k_i M_i$ for a sufficiently large integer $k_i\ge4$. Each parent word of type $v\in V_{i+1}$ contains $k_i$ level-$i$ words, called children. For an individual child $u$ of type $w$ require its multiplicity to be
+\[
+ k_i\pi_v(u),\qquad \pi_v(u)=B_i(w,v)/q_i(w).
+\]
+\leavevmode\phantomsection\label{ueD531}Take $k_i$ divisible by all denominators and tending to infinity. All these multiplicities are positive. Between consecutive children put five letters
+\begin{equation}\label{five}
+ b\,s\,m_i\,s\,b,\qquad s\in\{b,c,d\},\qquad
+ m_i=\begin{cases}c&i\text{ odd},\\ d&i\text{ even}.\end{cases}
+\end{equation}
+Use one fixed list of the $k_i-1$ choices of $s$ at this level, with counts differing by at most one. Select permutations of the multiset of children and include each selected parent together with its image under $*$. In that image all its internal spacers are barred. In either case a spacer has type $s$ ignoring bars. Child counts are unchanged by reversal. There are no adjacent partners. Each word has length $k_i M_i-5$. Distinct permutations give different words and different parent types are distinguished by their count vectors.
+
+\leavevmode\phantomsection\label{ueD538}All level-$i$ words have the same total roof time $T_i$. Indeed the first level has unit time per letter and at every later step all parents have the same number of children and the same multiset of spacer durations. In particular, the duration of one child together with the following internal spacer of type $s$ is
+\begin{equation}\label{elapsed}
+ D_{i,s}=T_i+2r_b+2r_s+r_{m_i}.
+\end{equation}
+This is independent of the two adjacent children, even though the time from a point inside one to its counterpart inside the next can depend on both.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[f,x=.95cm,y=.80cm]
+\foreach \x/\t in {0/u,4.65/{u'},9.3/{u''}}{
+  \draw[blueink,fill=blueink!6] (\x,0) rectangle +(2,1);
+  \node at (\x+1,.5){$\t$};}
+\foreach \x/\t in {2/b,6.65/d}{
+ \foreach \j/\s in {0/b,1/\t,2/c,3/\t,4/b}{
+  \draw[black!45] (\x+.53*\j,0) rectangle +(.53,1);
+  \node at (\x+.53*\j+.265,.5){$\s$};}
+ \draw[ember,thick] (\x+1.06,0) rectangle +(.53,1);
+ \node[below] at (\x+1.325,-.04){$s=\t$};}
+\draw[<->,blueink] (0,1.25)--node[above,text=black]{$D_{i,b}$}(4.65,1.25);
+\draw[<->,blueink] (4.65,1.25)--node[above,text=black]{$D_{i,d}$}(9.3,1.25);
+\end{tikzpicture}
+\fc{\textbf{Figure 5.} Two successive spacers at an odd level. The boxed letter $c$ records the level parity. The two flanking letters determine the change in elapsed time.}
+\end{figure}
+
+\subsection{The distribution of consecutive children}\label{pairs}
+
+\leavevmode\phantomsection\label{ueD564}For an individual parent word $P$ of type $v$, let $E_s(P)$ be the ordered pairs of consecutive children with intervening spacer of type $s$, counted with multiplicity. Put $n_s=|E_s(P)|$. Its dependence on $i$ is suppressed. We impose the extra requirement
+\begin{equation}\label{pair}
+ \left\|\frac1{n_s}\sum_{(u,u')\in E_s(P)}\delta_{(u,u')}
+          -\pi_v\otimes\pi_v\right\|_1\le\frac1i
+ \qquad(s=b,c,d)
+\end{equation}
+on \emph{each} chosen parent. The norm is the sum of absolute differences of all the individual pair probabilities.
+
+\begin{lemma}\label{margin}
+At every stage the choices can be made to satisfy both \eqref{sizes} and \eqref{pair}.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{ueD576}Fix level $i$ and a parent type $v$. Permute the prescribed children uniformly, viewing copies as labelled for sampling. For any fixed ordered pair of words the expected frequency among edges of type $s$ differs from the product probability by $O(1/k_i)$, by sampling two positions without replacement. The variance of the frequency is $O(1/k_i)$. Indeed $n_s\sim k_i/3$. Only $O(k_i)$ pairs of edges overlap, each with bounded covariance. For disjoint edges the covariance is $O(1/k_i)$ by comparing four draws without replacement to independent draws, whose probability of a repeated label is at most $6/k_i$.
+
+There are finitely many words, parent types and spacer types at this step. Chebyshev's inequality and a union bound give \eqref{pair} for at least half the distinct permutations of each multiset once $k_i$ is sufficiently large. Each permutation has the same number of labelled realizations. Reversing a parent acts on pairs by $(u,u')\mapsto((u')^*,u^*)$ and preserves the product distribution, so its partner also qualifies.
+
+\leavevmode\phantomsection\label{ueD580}By Stirling's formula the log number of qualifying permutations divided by $M_{i+1}$ is at least
+\begin{align*}
+ \frac{H(\pi_v)}{M_i}-o(1)
+ &\ge \sum_w B_i(w,v)\frac{\log q_i(w)}{M_i}-o(1)\\
+ &\ge d_{i+1}(v)+(1-1/32-1/16)\eps_i-o(1).
+\end{align*}
+Here $H$ denotes Shannon entropy, the last step uses \eqref{sizes} and \eqref{inc}, and $o(1)$ tends to zero with $k_i$ at fixed $i$. Since $\eps_{i+1}=\eps_i/2$, this exceeds the required rate even with the rounding error in \eqref{sizes}. Choose half the desired number of words from the qualifying permutations and adjoin their partners. These have barred spacers at the specified positions and are disjoint from the initial choices.
+\end{proof}
+
+\subsection{Recognizing the levels and recovering the measures}
+
+\leavevmode\phantomsection\label{ueD592}Let $Y_i$ consist of all bi-infinite concatenations of level-$i$ words separated by five-letter spacers of the form \eqref{five} with either central marker and either choice of sign for the entire spacer. Include all shifts. Then $Y_{i+1}\subset Y_i$. Their nonempty compact intersection $Y$ is a subshift in $\Sigma$ invariant under $\iota$.
+
+\begin{lemma}\label{recognize}
+\leavevmode\phantomsection\label{ueD595}On $Y$ the phase modulo $M_i$ of the starts of level-$i$ words is uniquely determined by a finite window. The map sending a shift-invariant law to its sequence of type distributions at word starts gives an affine homeomorphism onto the inverse limit of Lemma~\ref{invlim}.
+\end{lemma}
+\begin{proof}
+Ignore bars when reading the markers. Modulo $M_1$, occurrences of $c,d$ occupy exactly three consecutive residue classes. They occur only in the inner three positions of spacers, and all three classes appear inside each level-two word. The central class determines the first spacer lattice. Given the level-$i$ lattice, its centers carry $m_i$ except possibly at the level-$(i+1)$ centers. The opposite marker occurs there in every level-$(i+2)$ word. Its residue modulo $M_{i+1}$ determines the new lattice. These tests use bounded windows for each fixed level. The argument also works on $Y_j$ for $j\ge i+2$ when reading level $i$.
+
+\leavevmode\phantomsection\label{ueD600}For an invariant probability $\xi$, each phase at level $i$ has mass $1/M_i$. Let $p_i$ be the type distribution conditional on zero being a word start. Under this conditioning the $k_i$ child positions in a parent are equiprobable. After re-centering at the parent start the conditional law for each position is the law at a parent start, by shift invariance. Thus
+\[
+ p_i=B_i p_{i+1},\qquad
+ \Pr_\xi(u\mid\text{level }i\text{ start})=p_i(w)/q_i(w)
+\]
+for each individual word $u$ of type $w$. An $\ell$-window fails to lie inside one word on at most $(\ell+4)/M_i$ of the phases. Thus these data determine every cylinder probability in the limit. They depend continuously and affinely on $\xi$.
+
+Conversely take any compatible sequence. Sample a level-$j$ word according to its prescribed type law and uniformly within the type. Repeat it periodically with one allowed spacer and take a uniform shift. This is a probability on $Y_j$. At each fixed level $i\le j-2$ the phase test reads the intended alignment, and the child counts give exactly the prescribed distributions there. Every weak limit as $j\to\infty$ lies on $Y$ and has all the required probabilities, since the tests use finite windows. This proves surjectivity. Compactness completes the proof.
+\end{proof}
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[f,x=.82cm,y=.83cm]
+\foreach \x in {0,...,15}{
+  \draw[black!30] (\x,0)--(\x,.25);}
+\foreach \x in {0,1,2,4,5,6,8,9,10,12,13,14}{
+  \node[above,blueink,text=black] at (\x,.28){$c$};}
+\foreach \x/\t in {3/d,7/d,11/d,15/c}{
+  \node[above,ember,fill=white,text=black] at (\x,.28){$\t$};
+  \draw[ember,thick] (\x,0)--(\x,-.4);
+  \fill[ember] (\x,-.4)circle(1.9pt);}
+\draw[<->] (0,-.32)--node[below]{$M_i$}(1,-.32);
+\draw[<->,ember] (3,-.6)--node[below,text=black]{$M_{i+1}$}(7,-.6);
+\draw[<->,ember] (7,-.6)--node[below,text=black]{$M_{i+1}$}(11,-.6);
+\draw[<->,ember] (11,-.6)--node[below,text=black]{$M_{i+1}$}(15,-.6);
+\end{tikzpicture}
+\fc{\textbf{Figure 6.} The drawing shows only the spacing rule at an odd level. For clarity it uses every fourth site and omits the bars. The construction needs a larger ratio to meet the counting constraints. An occurrence of $d$ identifies the coarser lattice. Its last marked position here has inherited $c$ from a still higher level.}
+\end{figure}
+
+\subsection{Common support and exact entropy}\label{entire}
+
+\leavevmode\phantomsection\label{ueD630}If a cylinder of length $\ell$ has positive mass for one law, choose $i$ with $(\ell+4)/M_i$ smaller than this mass. The cylinder word occurs inside some level-$i$ word $u$. Positivity of $B_i$ ensures that every level-$(i+1)$ word contains $u$. Thus the cylinder has positive mass for every invariant law. All these laws have the same support $Z$, and $\iota Z=Z$ since reversal permutes the invariant laws. Restricting to $Z$ loses no invariant probability. Every nonempty closed shift-invariant subset of $Z$ carries an invariant law, hence must be $Z$. The phase factors of unbounded orders $M_i$ exclude periodic points.
+
+\leavevmode\phantomsection\label{ueD632}Let $\xi=\xi_\nu$ correspond to $\nu$ by Lemmas~\ref{invlim} and \ref{recognize}. At a level-$i$ start the entropy of the individual word alone is
+\[
+ H_i=H(p_i)+\sum_w p_i(w)\log q_i(w).
+\]
+Since $H(p_i)\le\log|V_i|$, equations \eqref{sizes} and \eqref{newlim} give $H_i/M_i\to\beta h_\nu(\sigma_X)$.
+
+\begin{lemma}\label{entropyidentity}
+One has $h_\xi(\sigma)=\lim_i H_i/M_i$ and $\int r\,d\xi=\lim_i T_i/M_i$.
+\end{lemma}
+\begin{proof}
+Condition on the phase at level $i$. A long word of length $n$ is covered by at most $n/M_i+2$ words together with their trailing spacers. At most twelve spacers are possible. Entropy subadditivity, allowing $\log M_i$ for the phase, gives $h_\xi(\sigma)\le(H_i+\log 12)/M_i$ upon letting $n\to\infty$.
+
+\leavevmode\phantomsection\label{ueD644}For the reverse bound let $\xi_i$ be the law conditioned on a start. The entropy of the $M_i$ letters including the trailing spacer under $\xi_i$ is at least $H_i$. Partition this interval into blocks of length $\ell<M_i$ with an initial and a final remainder. Average the subadditivity bound over the $\ell$ choices of initial offset. Each possible full block occurs once, so after extending the sum by nonnegative terms,
+\[
+ H_i\le \frac1\ell\sum_{j=0}^{M_i-1}H_{(\sigma^j)_*\xi_i}(\ell)
+                      +2\ell\log 8
+       \le \frac{M_i}{\ell}H_\xi(\ell)+2\ell\log 8.
+\]
+The last inequality uses concavity since the average of the shifted conditional laws is exactly $\xi$. Divide by $M_i$, then let $i$ and afterwards $\ell$ tend to infinity.
+
+The same averaging over positions gives $M_i\int r\,d\xi=T_i+O(1)$ since the trailing spacer lasts at most $5\max_j r_j$. This proves both identities.
+\end{proof}
+
+\leavevmode\phantomsection\label{ueD655}In particular the common mean $\bar r$ is strictly positive. Normalizing length under the roof by $\bar r$ will therefore give an affine map on measures.
+
+\subsection{Weak mixing for every ergodic law}\label{pairproof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{recode}]
+\leavevmode\phantomsection\label{ueD661}Take an ergodic law $\xi$ on $Z$. Suppose that a suspension eigenfunction has frequency $\lambda$. As in \eqref{eig} this gives a measurable unit-modulus $f$ with $f\circ\sigma=e^{\mathrm i\lambda r}f$ on a shift-invariant set of full measure. Approximate it by a unit-modulus cylinder function $g$ so that $\norm{f-g}_{L^1(\xi)}<\delta$ and $g$ depends only on $[-\ell,\ell]$.
+
+\leavevmode\phantomsection\label{ueD663}For an individual level-$i$ child $u$ and $\ell\le j<M_i-5-\ell$ define
+\[
+ A_j(u)=g\big(u_{[j-\ell,j+\ell]}\big)
+        \exp\left(-\mathrm i\lambda\sum_{h=0}^{j-1}r_{u_h}\right),
+ \qquad z_s=\exp(\mathrm i\lambda D_{i,s}).
+\]
+Here $g$ is read on its window. With the true $f$ evaluated on the full sequence at offset $j$ in place of $g$, the expression equals $f$ at the child start. For two consecutive children $u,u'$ with spacer type $s$, the latter values differ by the factor $z_s$ by \eqref{elapsed}. Hence $|A_j(u')-z_s A_j(u)|$ is bounded by the sum of the two pointwise approximation errors at offset $j$.
+
+Condition on a parent start, take a uniform internal edge of type $s$, and independently a uniform admissible $j$. Each endpoint has law dominated by $\xi$ times
+\[
+ \frac{M_{i+1}}{n_s(M_i-5-2\ell)}\longrightarrow3.
+\]
+Indeed for a fixed side each selected position occurs at most once per parent. Summing a nonnegative test over all $M_{i+1}$ positions and averaging over the parent-start law gives $M_{i+1}$ times its $\xi$-integral. Thus the expected difference above is at most $8\delta$ for large $i$.
+
+\leavevmode\phantomsection\label{ueD677}By \eqref{pair}, replacing the empirical edge law in each parent of type $v$ by $\pi_v\otimes\pi_v$ costs at most $2/i$ in that expectation. Conditional on the parent and $j$, the two new values are independent identically distributed unit complex numbers. For three independent copies $U,V,V'$ with that law,
+\[
+ |1-z_s|\le \mathbb E|V-z_s U|+\mathbb E|V-U|
+              \le 3\mathbb E|V-z_s U|,
+\]
+by inserting $z_s V'$ between $V$ and $U$. Averaging gives $|1-z_s|\le24\delta+6/i$ for each $s$. Although each $z_s$ depends on $i$, the ratios do not. In fact,
+\[
+ \frac{z_c}{z_b}=\exp(2\mathrm i\lambda\sqrt2),\qquad
+ \frac{z_d}{z_b}=\exp(2\mathrm i\lambda\sqrt3).
+\]
+First let $i$ grow, then send $\delta$ to zero. Both ratios must be one, forcing $\lambda=0$, as required.
+\end{proof}
+
+\subsection{Returning to the four-manifold}
+
+\begin{proof}[Proof of Theorem~\ref{B}]
+\leavevmode\phantomsection\label{ueD694}Use Proposition~\ref{universal} with the $Z$ and roof of Proposition~\ref{recode}, and write $\phi$ for the extended flow. Its entire simplex of invariant laws consists of the normalized suspensions $\mu_p$ of $\xi_{\nu_p}$ for $p\in S$. The common mean $\bar r$ gives affinity and weak continuity, since for continuous observables one integrates along each fiber and divides by that same number. This continuous bijection of compact spaces is an affine homeomorphism. Put $\Psi_t=\phi_{t\bar r/\beta}$. Abramov's formula gives the following identity for ergodic measures. It extends by ergodic decomposition to all $p$ since the common roof mean preserves the decomposition weights,
+\[
+ h_{\mu_p}(\Psi_t)=\frac{|t|\bar r}{\beta}\,
+             \frac{h_{\xi_{\nu_p}}(\sigma)}{\bar r}=|t|e(p).
+\]
+
+\leavevmode\phantomsection\label{ueD700}It remains to exclude extra invariant measures of the individual time maps. Fix $t>0$ and let $\zeta$ be an ergodic $\Psi_t$-invariant probability. Its average
+\[
+ \widehat\zeta=\frac1t\int_0^t(\Psi_s)_*\zeta\,ds
+\]
+is ergodic for the flow. Indeed it is a factor of the constant-roof suspension of $(M,\Psi_t,\zeta)$ of height $t$ via $(x,s)\mapsto\Psi_s x$. This suspension is ergodic since its base is ergodic. By Proposition~\ref{recode}, $\widehat\zeta$ is weakly mixing for the flow, and therefore ergodic for $\Psi_t$ by the Fourier argument in Section~\ref{finish}. Extremality among $\Psi_t$-invariant laws and continuity in $s$ give $\zeta=\widehat\zeta$. Ergodic decomposition now gives the conclusion for every $\Psi_t$-invariant probability. Negative times follow by inversion.
+
+All these probabilities have the same support, the suspension of $Z$ at height zero. Each nonzero time map is minimal there, since each nonempty forward orbit closure there supports an invariant probability. Outside that suspension there is no recurrence by Proposition~\ref{extend}. Within it a periodic orbit would give a periodic word in $Z$. This finishes the proof.
+\end{proof}
+
+\paragraph{Two consequences.}
+The same compact set is the recurrent set of every nonzero time map and of the flow. Moreover, every invariant law in Theorem~\ref{B} that is ergodic has the same Lyapunov exponents for $\Psi_1$. Indeed the crossing frequency in the new clock is $1/\beta$ for each such law. The calculation in Proposition~\ref{lyap} gives
+\[
+ -N\log\Lambda/\beta,\qquad 0,\qquad 0,\qquad N\log\Lambda/\beta .
+\]
+Thus distinct metric entropies can occur on the very same support even with identical exponents.
+
+\section{Which sets of ergodic entropies occur?}\label{analytic}
+
+\leavevmode\phantomsection\label{ueD719}Write $\operatorname{ex} S$ for the extreme points of a convex set $S$. For a map $T$ write $\Hh(T)=\{h_\mu(T):\mu\in\operatorname{ex}\mathcal M(T)\}$. For a flow use time-one entropy and ergodicity for the flow. Here \emph{analytic set} has its descriptive set theoretic meaning \cite{Kechris}. A nonempty such set in $\R$ is a continuous image of Baire space $\mathbb N^{\mathbb N}$, with $\mathbb N=\{0,1,\ldots\}$.
+
+\begin{corollary}\label{sets}
+The possible sets of ergodic entropies for smooth diffeomorphisms of closed manifolds are precisely the nonempty bounded analytic subsets of $[0,\infty)$ containing their supremum. The same answer holds for smooth flows. All of these sets occur on the fixed four-manifold of Theorem~\ref{A}.
+\end{corollary}
+
+\begin{proof}
+\leavevmode\phantomsection\label{ueD726}For necessity write the set as $e(\operatorname{ex} S)$ as in Section~\ref{spec}. The extreme points form a $G_\delta$ since the nonextreme points are a countable union of compact sets of midpoints of pairs separated by at least $1/n$ in a compatible metric. Thus the Borel image under $e$ is analytic. The maximum is attained on a nonempty compact face by upper semicontinuity and affinity, and that face has an extreme point.
+
+\leavevmode\phantomsection\label{ueD728}For sufficiency fix a continuous surjection $g:\mathbb N^{\mathbb N}\to A$ onto the desired set. We construct an upper semicontinuous surjection $f$ from the binary Cantor space $C$ onto $A$. For each finite string $s$ of integers put $b_s=\sup g([s])$, where $[s]$ is its cylinder. Set $a_\varnothing=\max A$. Inductively for a nonempty $s$ with parent $s^-$ choose
+\[
+ a_s\in A\cap[b_s,a_{s^-}],\qquad
+ a_s<\inf\big(A\cap[b_s,a_{s^-}]\big)+2^{-|s|}.
+\]
+\leavevmode\phantomsection\label{ueD733}The set contains $a_{s^-}$. For $x\in\mathbb N^{\mathbb N}$ write $x|n$ for its first $n$ entries. We have $b_{x|n}\downarrow g(x)$ by continuity. Also $a_{x|n}\downarrow g(x)$. Indeed if the latter limit were larger, any member of $A$ strictly between $g(x)$ and that limit would eventually be eligible in the infimum, a contradiction. If there is no such member then $b_{x|n}=g(x)$ eventually, again a contradiction.
+
+\leavevmode\phantomsection\label{ueD735}Read a binary sequence as successive runs of zeros terminated by ones, recording the lengths of completed runs only. After $n$ bits use the value $a_s$ for the list $s$ recorded so far. These continuous functions decrease to an upper semicontinuous $f$. Finitely many ones give an eventual value $a_s$ in $A$, and infinitely many give $g(x)$ for the decoded $x$. All $x$ are encoded. Now take $S=\mathcal P(C)$ and $e(p)=\int f\,dp$. This is bounded, affine and upper semicontinuous by the decreasing continuous approximation. Its values on point masses are exactly $A$. Apply Theorem~\ref{B}.
+\end{proof}
+
+For instance $(1,2]$ occurs exactly, so even a positive infimum need not be attained.
+
+\section{Prescribed averages and pressure}\label{pressure}
+
+One can also specify finitely many averages, using smooth functions on the ambient manifold. The key is to keep the averages exact when making the incidence matrices rational.
+
+\begin{main}\label{C}
+\leavevmode\phantomsection\label{ueD746}Given $(S,e)$ as in Theorem~\ref{B} and a continuous affine map $L:S\to\R^m$, the flow and the affine homeomorphism in that theorem can be chosen together with a smooth $F:M\to\R^m$ satisfying
+\[
+ \int_M F\,d\mu_p=L(p)\qquad(p\in S).
+\]
+\end{main}
+
+\begin{proof}
+\leavevmode\phantomsection\label{ueD753}Identify $S$ with the invariant laws on $X$ as in Section~\ref{spec}. By choosing affine coordinates on the affine hull of $L(S)$ we may assume it contains a closed ball about zero of radius $2a>0$. The constant case is immediate. Take positive rational numbers $D_i=1+\tau 4^{-i}$ with $\tau$ rational and sufficiently small. Put
+\[
+ \theta_i=1-D_{i+1}/D_i .
+\]
+Thus $\theta_i>0$, $\sum_i\theta_i<\infty$ and we can ensure $2\beta C\theta_i<\eps_i/32$. We shall use the error allowances $\eta_i=2\theta_i$ in Section~\ref{spec}.
+
+\paragraph{Approximating averages by input words.}
+\leavevmode\phantomsection\label{ueD760}For every $w\in V_i$ choose a point in $X$ starting with $w$ and form its empirical law over the first $n_i$ positions. Let $\nu_w$ be a nearest shift-invariant law for the metric
+\[
+ d(\xi,\zeta)=\sum_{k\ge1}2^{-k}
+        \big\|\xi_{[-k,k]}-\zeta_{[-k,k]}\big\|_{\rm TV}
+\]
+for arbitrary probabilities $\xi,\zeta$ on $X$. The maximal distance from these empirical laws to the invariant laws tends to zero with the length by compactness and telescoping. This metric is convex under simultaneous averaging.
+
+\leavevmode\phantomsection\label{ueD767}Write $\nu([w])$ for the probability of seeing $w$ starting at the origin. Two approximations follow, uniformly in the indicated arguments,
+\begin{align}
+ \sum_{w\in V_i}\nu([w])\nu_w&\longrightarrow \nu
+                  &&(\nu\in\mathcal M(\sigma_X)),\label{av1}\\
+ d\left(\nu_v,\sum_w A_i(w,v)\nu_w\right)&\longrightarrow 0
+                  &&(v\in V_{i+1}).\label{av2}
+\end{align}
+In \eqref{av2} take both $n_i$ and $n_{i+1}/n_i$ large. Indeed before replacement by nearest laws, in \eqref{av1} at most $2k$ positions of each word see the arbitrary extension in their radius-$k$ window. In \eqref{av2} averaging over sliding subwords gives the same bound within each subword. The averaged position distribution differs from uniform on the parent by $O(n_i/n_{i+1})$ in total variation, by conditioning on the position within the subword. Control finitely many windows and then the tail of the metric.
+
+\leavevmode\phantomsection\label{ueD777}Choose rational vectors $t_i(w)$ uniformly close to $L(\nu_w)$ with errors tending to zero. By affinity, uniform continuity and \eqref{av1}--\eqref{av2}, we can choose lengths and errors so that
+\begin{align}
+ \sup_\nu\left|\sum_w\nu([w])t_i(w)-L(\nu)\right|&< a\,2^{-i},
+ \label{aff1}\\
+ \max_{v\in V_{i+1}}\left|t_{i+1}(v)-\sum_w A_i(w,v)t_i(w)\right|
+       &<a\theta_i/2.\label{aff2}
+\end{align}
+For clarity, the tolerances are fixed before choosing lengths. At step $i$ take $n_i$ large enough for the single-word errors and for the lower bound on $n_i$ in \eqref{av2}, also meeting the preceding step's ratio requirement. Choose each rational rounding error below one eighth of the tolerances in which it occurs. We may require $|V_i|>m+1$ since an infinite subshift has unbounded word complexity. By \eqref{aff1} and separation, the convex hull of the $t_i(w)$ contains the ball of radius $a$ about zero.
+
+\paragraph{Exact interpolation.}
+\leavevmode\phantomsection\label{ueD787}Take $B_i=(1-\theta_i)A_i+\theta_i Q_i$. For the column $v$ of $Q_i$ prescribe the mean of the $t_i(w)$ to be
+\[
+ \frac{1-\theta_i}{\theta_i}
+ \left(t_{i+1}(v)-\sum_w A_i(w,v)t_i(w)\right).
+\]
+This is rational and lies in the interior of their convex hull by \eqref{aff2}. It therefore admits strictly positive barycentric weights on all the vectors. Indeed put a sufficiently small positive mass on their uniform average and express the remaining interior point as a convex combination. The solution space for the weights is rational affine of dimension at least $|V_i|-m-1>0$. Rational solutions are dense by elimination, so choose strictly positive rational columns, avoiding the finitely many choices that would repeat a previous column of $B_i$. All earlier requirements on $B_i$ hold. By construction
+\[
+ \sum_w B_i(w,v)D_i t_i(w)=D_{i+1}t_{i+1}(v).
+\]
+For corresponding $\nu$ and $(p_i)$, the means $\sum_w p_i(w)D_i t_i(w)$ are independent of $i$. Their limit is $L(\nu)$ by \eqref{aff1}, boundedness and the summable-error estimate in Lemma~\ref{invlim}.
+
+\paragraph{A smooth observable.}
+\leavevmode\phantomsection\label{ueD799}On $Z$ assign $M_1D_1t_1(w)$ at starts of type $w$ and zero elsewhere. Its mean is $L(\nu)$. This locally constant function extends from $\pi(Z)$ to a smooth function $b$ on the torus by disjoint neighborhoods of its finitely many compact level sets. On $U$ use
+\[
+ F_0[v,s]=\bar r\, b(v)\frac{\eta(s)}{1+\alpha(v)\eta(s)} .
+\]
+This vanishes near the seam and integrates to $\bar r\,b(v)$ in the original fiber time. Multiply by a smooth height cutoff equal to one near zero and zero near the ends. Suspension normalization gives the desired mean, unchanged by constant rescaling of the flow. Applying the inverse affine coordinate change to the observable recovers the original $L$.
+\end{proof}
+
+\subsection{Pressure functions on all of parameter space}
+
+\leavevmode\phantomsection\label{ueD809}For a continuous map $T$ and an observable $F$ with values in $\R^m$, write $P_{T,F}(q)$ for the topological pressure of $\langle q,F\rangle$, $q\in\R^m$. Kucherenko and Quas \cite{KQ} studied pressure flexibility for continuous potentials in symbolic systems. In our construction both the diffeomorphism and the potential may be smooth.
+
+\begin{corollary}\label{presscor}
+\leavevmode\phantomsection\label{ueD812}A finite function $P:\R^m\to\R$ occurs as $P_{T,F}$ for a smooth diffeomorphism of a closed manifold and a smooth observable if and only if $P$ is convex and Lipschitz and every supporting affine function has nonnegative constant term. One may take $T=\Psi_1$ on the fixed four-manifold above.
+\end{corollary}
+\begin{proof}
+By the variational principle \cite{Wal},
+\begin{equation}\label{pressurevar}
+ P_{T,F}(q)=\max_{\mu\in\mathcal M(T)}
+ \left(h_\mu(T)+\left\langle q,\int F\,d\mu\right\rangle\right).
+\end{equation}
+\leavevmode\phantomsection\label{ueD820}The maximum exists by upper semicontinuity. This gives convexity and a Lipschitz bound. Suppose a supporting plane with slope $v$ touches at $q$. Its slope belongs to the compact convex set of averages of maximizing measures at $q$. Otherwise separate by a direction $u$ with $\langle u,v\rangle$ strictly greater than all the corresponding directional averages. Take maximizing measures at $q+\delta u$ for $\delta\downarrow0$. Their averages in direction $u$ are at least $\langle u,v\rangle$ by the supporting inequality and \eqref{pressurevar} at $q$. Any weak limit maximizes at $q$ by upper semicontinuity, a contradiction. The constant term is thus the entropy of a maximizing measure.
+
+\leavevmode\phantomsection\label{ueD822}Conversely let $K$ be the closure of the pairs $(v,b)$ of slopes and constant terms of all supporting planes of $P$. Each point of $\R^m$ admits a supporting plane. We have $|v|\le\Lip(P)$ and $0\le b\le P(0)$, so $K$ is compact. Use $S=\mathcal P(K)$ and prescribe
+\[
+ e(p)=\int_K b\,dp,\qquad L(p)=\int_K v\,dp.
+\]
+Apply Theorem~\ref{C}. Equation \eqref{pressurevar} now gives precisely the maximum of $\langle q,v\rangle+b$ over $K$, which is $P(q)$.
+\end{proof}
+
+\paragraph{Example.}
+\leavevmode\phantomsection\label{ueD830}If $(x_j)_{j\ge1}$ enumerates the rationals in $[0,1]$ without repetition, take
+\[
+ P(q)=2+\sum_{j\ge1}2^{-j}|q-x_j|.
+\]
+All slopes have magnitude at most one. A supporting line has intercept at least $2-\sum 2^{-j}x_j\ge1$ by $P(q)\ge 2+|q|-\sum 2^{-j}x_j$. Each $x_j$ is a point of nondifferentiability. Thus a smooth observable can give a dense set of phase transitions in an interval on this same manifold.
+
+\section{Equilibrium states at several temperatures}\label{simultaneous}
+
+Kucherenko and Quas \cite[Section 8, Question 2]{KQ} ask whether one can prescribe, for a single continuous potential on a full shift, both the pressures at finitely many positive inverse temperatures and the corresponding sets of equilibrium states. The data in their question are convexly interpolable pressures and disjoint sets generated by ergodic probabilities. We understand a closed linear span there as intersected with the invariant probability simplex, since linear subspaces themselves all contain zero. The example below also works with closed convex hulls.
+
+\paragraph{A two-point obstruction.}
+\leavevmode\phantomsection\label{ueD842}Take the full binary shift $\sigma$, inverse temperatures $t_1=1$, $t_2=2$, and
+\[
+ P_1=P_2=\log 2,\qquad
+ K_1=\{\delta_{0^{\mathbb Z}}\},\qquad K_2=\{\delta_{1^{\mathbb Z}}\}.
+\]
+\leavevmode\phantomsection\label{ueD847}Write $P_\sigma(t\varphi)$ for the pressure at inverse temperature $t$ of a continuous potential $\varphi$. The two pressures lie on the pressure curve of the zero potential. Each prescribed law is ergodic with entropy zero. If the first were an equilibrium state for $\varphi$ at $t_1$, then $\varphi(0^{\mathbb Z})=\log 2$. Testing the very same point at $t_2$ gives
+\[
+ P_\sigma(2\varphi)\ \ge\ 2\varphi(0^{\mathbb Z})=2\log 2>P_2 .
+\]
+Thus the answer is negative. For each $j\in\{1,2\}$ a continuous potential depending on $j$ realizes $(P_j,K_j)$ at $t_j$ by Section~\ref{applyD}. Even if both pressures are left free, the two distinct singleton faces cannot occur for one potential at these two temperatures. Their entropies coincide, contrary to the strict ordering following \eqref{finiteKQ}.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[f,x=2.7cm,y=1.22cm]
+\draw[->] (0,0) -- (2.59,0) node[right]{$t$};
+\draw[->] (0,0) -- (0,2.6) node[above]{$P$};
+\foreach \t in {1,2}{
+ \draw[black!50,dashed] (\t,0) node[below,black]{$\t$} -- (\t,\t);}
+\draw[black!50,dashed] (0,2) node[left,black]{$2\log2$} -- (2,2);
+\draw[patha] (0,1)node[left,text=black]{$\log 2$}--(2.42,1);
+\draw[pathb] (0,0)--(2.35,2.35)node[right,text=black]{$t\varphi(0^{\mathbb Z})$};
+\fill[blueink] (1,1) circle(2.4pt);
+\fill[blueink] (2,1) circle(2.4pt);
+\fill[ember] (2,2) circle(2.4pt);
+\draw[<->,thick] (2.13,1.06)--node[right]{$\log 2$}(2.13,1.94);
+\end{tikzpicture}
+\fc{\textbf{Figure 7.} The two desired pressures lie on the horizontal line. Requiring the first fixed point to maximize at $t=1$ forces the oblique line to be a lower bound everywhere.}
+\end{figure}
+
+\leavevmode\phantomsection\label{ueD870}The decisive condition is that the pressure contribution of each proposed equilibrium state be tested at every other parameter. For a positive inverse temperature $t$, write $a=1/t$ and divide the variational principle by $t$. We are then maximizing
+\[
+ L(p)+a h(p),\qquad L(p)=\int\varphi\,dp .
+\]
+This form also makes sense at $a=0$, where it selects all measures maximizing the average alone. It makes no assertion that each such measure is a limit of equilibrium states.
+
+\subsection{A necessary and sufficient condition}
+
+\leavevmode\phantomsection\label{ueD879}Let $S$ be a compact metrizable Choquet simplex and $h:S\to[0,\infty)$ bounded, affine and upper semicontinuous. Let $E\subset[0,\infty)$ be nonempty and compact. For each $a\in E$ prescribe a number $q_a$ and a nonempty set $K_a\subset S$. Put
+\[
+ \Gamma=\{(a,p):a\in E,\ p\in K_a\},\qquad D=\bigcup_{a\in E}K_a .
+\]
+\leavevmode\phantomsection\label{ueD883}A face is a convex subset which contains both endpoints of every open segment in the simplex meeting it.
+
+\begin{main}\label{D}
+\leavevmode\phantomsection\label{ueD886}There exists a continuous affine $L:S\to\R$ satisfying, for every $a\in E$,
+\begin{equation}\label{eq:temp}
+ \max_{p\in S}\big(L(p)+a h(p)\big)=q_a,\qquad
+ \operatorname*{arg\,max}_{p\in S}\big(L(p)+a h(p)\big)=K_a
+\end{equation}
+if and only if the following three conditions hold.
+\begin{enumerate}
+\item The function $a\mapsto q_a$ is continuous, every $K_a$ is a closed face, and $\Gamma$ is closed.
+\item The function $(a,p)\mapsto a h(p)$ is continuous on $\Gamma$.
+\item \leavevmode\phantomsection\label{ueD895}For $p\in K_a$ and $b\in E$ one has
+\begin{equation}\label{eq:comp}
+ q_a+(b-a)h(p)\le q_b,
+ \qquad\text{with equality if and only if }p\in K_b .
+\end{equation}
+\end{enumerate}
+\end{main}
+
+\begin{proof}
+Necessity follows from the variational formula. The maximum is Lipschitz in $a$ with constant $\sup h$. Affinity and upper semicontinuity give closed maximizing faces. The function $L(p)+a h(p)$ is jointly upper semicontinuous since $a\ge0$ and $h$ is bounded. This gives the closed graph. On it, $a h(p)=q_a-L(p)$ is continuous. Evaluating at $b$ proves the comparison, including its equality clause.
+
+\leavevmode\phantomsection\label{ueD906}Conversely define
+\[
+ u(p)=\min_{a\in E}\big(q_a-a h(p)\big).
+\]
+The function $u$ is bounded and concave as an infimum of affine functions. It is lower semicontinuous since the expression being minimized is jointly lower semicontinuous and $E$ is compact. By \eqref{eq:comp}, $u(p)=q_a-a h(p)$ throughout $K_a$. Hence $u$ is affine on each $K_a$, and is continuous on $D$. Indeed its pullback to $\Gamma$ is continuous by the second condition and the projection of this compact graph onto $D$ is a quotient map.
+
+\leavevmode\phantomsection\label{ueD913}Choose a constant $c<\inf_S u$. Define $\ell=u$ on $D$ and $\ell=c$ elsewhere. This function is upper semicontinuous since $D$ is compact and $u|_D$ is continuous. It is convex. If an interior convex combination belongs to $K_a$, its endpoints also belong to that face, on which $u$ is affine. At a combination outside $D$ the lower bound $c$ suffices.
+
+\leavevmode\phantomsection\label{ueD915}Edwards' separation theorem for Choquet simplexes \cite{Ed} gives a continuous affine function between the convex upper semicontinuous $\ell$ and the concave lower semicontinuous $u$. To prevent unintended maximizers we need strict inequality at the extreme points outside $D$.
+
+\leavevmode\phantomsection\label{ueD917}Fix such an extreme point $x$. Lower the upper bound at $x$ alone to $c$. The resulting function is still lower semicontinuous. It is concave because a nontrivial segment cannot have $x$ as an interior point, and it still dominates $\ell$. Apply Edwards' theorem again to obtain a continuous affine $L_x$ with
+\[
+ \ell\le L_x\le u,\qquad L_x(x)=c<u(x).
+\]
+\leavevmode\phantomsection\label{ueD921}The open sets $\{L_x<u\}$ cover $\operatorname{ex}S\setminus D$. Take a countable subcover, which exists by second countability, and a convex combination of its functions with every weight strictly positive. The series converges uniformly by the common bounds. If the set to cover is empty use the first interpolant. The resulting continuous affine $L$ agrees with $u$ on $D$ and is strictly below $u$ at every extreme point outside $D$.
+
+For each $a$, the maximizing face contains $K_a$ and the maximum is $q_a$. Every extreme point of this face is extreme in $S$ and belongs to $D$ by the strict inequality. If it lies in $K_b$, equality in \eqref{eq:comp} with $a,b$ interchanged places it in $K_a$. The Krein--Milman theorem gives equality of the two faces.
+\end{proof}
+
+\paragraph{Finite disjoint prescriptions.}
+\leavevmode\phantomsection\label{ueD927}For $0<t_1<\cdots<t_n$ take $a_j=1/t_j$ and $q_{a_j}=P_j/t_j$. If the prescribed sets $K_j$ are disjoint nonempty closed faces, the test reduces to continuity of entropy on each face and
+\begin{equation}\label{finiteKQ}
+ h(p)+\frac{t_k}{t_j}\big(P_j-h(p)\big)<P_k
+ \qquad(p\in K_j,\ k\ne j).
+\end{equation}
+This exhibits the obstruction even when the pressures themselves arise from an actual potential. For $j<k$, applying \eqref{finiteKQ} in the two directions shows that every entropy on $K_j$ must exceed every entropy on $K_k$.
+
+\subsection{The full shift and the smooth realization}\label{applyD}
+
+For the application to a fixed system the affine function in Theorem~\ref{D} must be an actual integral of one observable. We give the short functional-analytic argument.
+
+\begin{lemma}\label{affine}
+\leavevmode\phantomsection\label{ueD940}Let $T$ be a continuous map of a compact metric space $X$. Every continuous affine real function on $S=\mathcal M(T)$ has the form $\mu\mapsto\int f\,d\mu$ for some $f\in C(X,\R)$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{ueD943}Let $A:C(X,\R)\to C(S,\R)$ be the averaging map and $V=\ker A$. By Hahn--Banach and the Riesz representation theorem, the quotient norm of $f+V$ is the supremum of $|\int f\,d\eta|$ over signed measures of total variation at most one annihilating $V$. Such a measure is invariant since $V$ contains the continuous coboundaries. Both Jordan parts are invariant. Indeed $T_*|\eta|\ge|T_*\eta|=|\eta|$, with equal total masses. It follows that
+\[
+ \norm{f+V}_{C(X)/V}=\sup_{\mu\in S}\left|\int f\,d\mu\right|.
+\]
+The range is therefore closed.
+
+For density in the continuous affine functions, let a signed measure on $S$ annihilate the range. Its two parts have equal mass by the constant functions. If the mass is positive, the normalized parts have identical barycenters since all $Af$ integrate equally against them. A continuous affine function integrates to its value at the barycenter, by approximation by finitely supported measures. Thus this signed measure annihilates every continuous affine function. Hahn--Banach proves density.
+\end{proof}
+
+\begin{corollary}\label{KQans}
+\leavevmode\phantomsection\label{ueD953}Let $E\subset[0,\infty)$ be nonempty and compact as in Theorem~\ref{D}. On a fixed finite-alphabet full shift the conditions of that theorem characterize simultaneous prescriptions of pressures and equilibrium sets after the change $q_a=aP(1/a)$ for $a>0$. At $a=0$ one may additionally prescribe the maximal average and its full maximizing face. For abstract $(S,h)$ the same prescriptions are realized by a single smooth observable on the time-one diffeomorphism of Theorem~\ref{C}, under its affine identification.
+\end{corollary}
+\begin{proof}
+The entropy map of the full shift is upper semicontinuous as the infimum of its normalized continuous block entropies. Apply Lemma~\ref{affine} and the variational principle. In the smooth case apply Theorem~\ref{C} with $e=h$ and the scalar function $L$ from Theorem~\ref{D}.
+\end{proof}
+
+For one positive inverse temperature, Israel and Phelps \cite[Proposition 3.9]{IP} give the face criterion when entropy is upper semicontinuous. A nonempty closed face is the equilibrium set of a continuous potential exactly when entropy is continuous on the face. Adding a constant to the potential then fixes the pressure. For several temperatures the same potential must also satisfy the inequalities in \eqref{finiteKQ}.
+
+The whole-space pressure problem in \cite[Question 1]{KQ} is treated by Hou, Lin and Tian \cite{HLT}. For a common family of equilibrium states persisting at low temperatures see Hedges \cite{Hedges}. Here the maximizing faces can change with temperature, intersect one another or coincide.
+
+\section{Growth of derivatives and dimension}\label{volume}
+
+\leavevmode\phantomsection\label{ueD964}The invariant measures and Riemannian volume see different exponential growth rates. In the statement below write $\phi$ for the final, rescaled flow, $T=\phi_1$ and $K_*$ for the common support in $M$. Let $\gamma$ denote the positive exponent computed in Proposition~\ref{lyap} and at the end of Section~\ref{spec}. Take $N\ge2$ in Lemma~\ref{code}.
+
+\begin{main}\label{E}
+\leavevmode\phantomsection\label{ueD967}In the examples of Theorems~\ref{A}--\ref{C}, every ergodic probability $\mu$ of $T$ has exponents $-\gamma,0,0,\gamma$, with $h_\mu(T)<\gamma$. Yet for Riemannian volume almost every $x$, every singular value $s_j$ satisfies
+\begin{equation}\label{zeroexp}
+ \lim_{t\to+\infty}\frac{\log s_j(D_x\phi_t)}{|t|}
+ =\lim_{t\to-\infty}\frac{\log s_j(D_x\phi_t)}{|t|}=0.
+\end{equation}
+\leavevmode\phantomsection\label{ueD972}Each such ergodic measure is exact dimensional, and
+\begin{equation}\label{dimension}
+ \dim_H\mu=1+\frac{2h_\mu(T)}{\gamma},\qquad
+ \dim_H K_*=1+\frac{2\htop(T)}{\gamma}.
+\end{equation}
+\leavevmode\phantomsection\label{ueD977}For every $\delta>0$ one can realize all the data in Theorems~\ref{B} and~\ref{C} on the same $M$ with $\dim_H K_*<1+\delta$.
+\end{main}
+
+\begin{proof}[Proof of the growth assertions]
+\leavevmode\phantomsection\label{ueD981}Let $\xi$ be the ergodic base law lifting to $\mu$ and $\kappa$ the number of roof crossings per unit time in the limit. The preceding calculations give
+\[
+ h_\mu(T)=\kappa h_\xi(\sigma),\qquad
+ \gamma=\kappa N\log\Lambda,\qquad
+ h_\xi(\sigma)\le\log 8<2\log\Lambda .
+\]
+Here $\kappa=H/h_\nu(\sigma)$ in Theorem~\ref{A} and $\kappa=1/\beta$ in Theorems~\ref{B} and~\ref{C}. In particular the entropy inequality is strict.
+
+\leavevmode\phantomsection\label{ueD989}We use Ben Ovadia and Burguet \cite[Definitions 1.1 and 1.2, Theorems A and B, Claim A.1]{BOB}. For a $\C$ diffeomorphism of a closed manifold, a positive-volume set on which $\limsup_n n^{-1}\log\norm{D_xT^n}>0$ would give a generalized $u$-Gibbs measure over one-dimensional disks. Here $k=1$ in their definition, so the exterior power is the tangent space itself. Almost every ergodic component is again such a measure. Its entropy is at least its smallest positive exponent. Here this would give $h_\mu(T)\ge\gamma$, a contradiction. The same argument applies to $T^{-1}$.
+
+The log absolute Jacobian has integral zero for every invariant probability by the sum of the exponents and ergodic decomposition. Its averages tend uniformly to zero by compactness of empirical measures. The largest normalized log singular value thus has nonpositive limsup almost everywhere, while their sum tends to zero. Each tends to zero. Bounded derivatives and inverse derivatives on time intervals of length one give \eqref{zeroexp}.
+\end{proof}
+
+\subsection{The metric on the symbolic section}
+
+\begin{proof}[Proof of the dimension assertions]
+\leavevmode\phantomsection\label{ueD998}Set $b=\Lambda^N$. In the torus section, agreement of two codes on $[-n,n]$ implies that their images are within $C b^{-n}$. Indeed their prescribed paths agree at every intermediate step from $-Nn$ to $Nn$. Differences of the two shadows in the small lifts of Lemma~\ref{code} follow the exact linear recursion. Bounding the stable component at the negative endpoint and the unstable component at the positive endpoint gives the estimate at zero. Conversely distance below $c b^{-n}$ forces agreement on $[-n,n]$ for a fixed $c>0$. This follows from the separation of the eight compact cylinder images and $\norm{B^k}\le C_0\Lambda^{|k|}$.
+
+\leavevmode\phantomsection\label{ueD1000}For completeness, the two-sided information formula for a finite-alphabet ergodic law says
+\begin{equation}\label{bilat}
+ -\frac{\log \xi([w_{-n}\ldots w_n]_{-n})}{2n+1}\longrightarrow h_\xi(\sigma)
+ \quad\text{for $\xi$-almost every }w,
+\end{equation}
+\leavevmode\phantomsection\label{ueD1005}where the subscript specifies the initial coordinate. To see this, let $I_j$ be the negative log conditional probability of the observed central letter given its $j$ predecessors. These functions converge almost surely to $I_\infty$ by martingale convergence. Their supremum is integrable. For a fixed letter the event that its conditional probability first falls below $e^{-t}$ at $j$ is measurable in that past. Intersecting with the event of observing that letter costs a factor at most $e^{-t}$. Summing over first hits and letters gives the tail bound $8e^{-t}$.
+
+\leavevmode\phantomsection\label{ueD1007}The numerator in \eqref{bilat} is $\sum_{k=-n}^n I_{n+k}\circ\sigma^k$ by the chain rule. Replacing $I_{n+k}$ by $I_\infty$ on all but the first $m$ terms gives a limiting average error at most $\int\sup_{j\ge m}|I_j-I_\infty|\,d\xi$ by the two-sided ergodic theorem. The first $m$ terms divided by $n$ vanish almost surely by integrability and Borel--Cantelli. Let $m\to\infty$. The integral of $I_\infty$ is the entropy rate by the conditional entropy formula, proving \eqref{bilat}.
+
+The two metric comparisons now give local dimension $2h_\xi(\sigma)/\log b$ almost everywhere on the section. In each smooth flow box the measure is locally the product with length in time up to a constant factor. This adds one to the local dimension, proving exact dimensionality and the first formula of \eqref{dimension}.
+
+An ergodic measure of maximal entropy exists by upper semicontinuity, affinity and ergodic decomposition. The first formula then gives the lower bound on $\dim_H K_*$. There are $\exp((2n+1)(\htop(\sigma|_Z)+o(1)))$ possible centered words. Over each section image, $O(b^n)$ sets of diameter $O(b^{-n})$ cover its full fibers. This gives the reverse inequality by the variational principle and the common crossing frequency. Finally in Theorem~\ref{B} one can take $\beta$ arbitrarily small in Section~\ref{cost}, including when imposing Theorem~\ref{C}. Thus $\gamma=N\log\Lambda/\beta$ can be arbitrarily large at fixed entropy data.
+\end{proof}
+
+\section{Approximation by Morse--Smale flows}\label{ms}
+
+\leavevmode\phantomsection\label{ueD1017}In Theorem~\ref{A} every point has the same limiting empirical measure for every nonzero time map. In particular its invariant probability is physical with basin $M$ in both directions. Theorem~\ref{E} shows that this agreement of averages does not extend to Lyapunov exponents. There is a second distinction between convergence of invariant measures and convergence of entropy.
+
+\begin{main}\label{Fmain}
+\leavevmode\phantomsection\label{ueD1020}The flows in Theorems~\ref{A}--\ref{C} can be chosen as the initial member $\phi^0$ of a smooth family $(\phi^\delta)_{0\le\delta\le1}$ of nonsingular flows on $M$ such that every $\phi^\delta$, $\delta>0$, is Morse--Smale with the same finite number of closed orbits. For every $\delta>0$, all time maps of $\phi^\delta$ have zero entropy. In Theorem~\ref{A}, for each $t\ne0$ and every continuous $f:M\to\R$,
+\begin{equation}\label{pressurejump}
+ \lim_{\delta\downarrow0}P_{\phi^\delta_t}(f)
+     =\int f\,d\mu=P_{\phi^0_t}(f)-|t|H .
+\end{equation}
+\leavevmode\phantomsection\label{ueD1025}Here $P_T(f)$ denotes pressure for the map $T$ and potential $f$.
+\end{main}
+
+The point is to choose the displacement in Section~\ref{drift} for the family at once. Merely making the height speed positive leaves the old displacement unrelated to the new crossing coordinates.
+
+\begin{proof}
+\leavevmode\phantomsection\label{ueD1031}On $Q$ choose a smooth Morse--Smale gradient-like field with a Morse function increasing away from the critical points \cite{Smale}. Transport both by the diffeomorphism used in Section~\ref{drift}. Let $h$ be the lifted function and $X$ the lifted field on $U$. Thus $J_*X=X$, $dh(X)>0$ off the critical set, and its equilibria lie in $K$. Hyperbolicity and transverse intersections lift under the covering.
+
+\leavevmode\phantomsection\label{ueD1033}Keep the horizontal field in \eqref{eq:field}. Replace the height speed by
+\[
+ \rho_\delta(u,z)=\rho(u,z)+\delta\,b_0(z)
+\]
+\leavevmode\phantomsection\label{ueD1037}with $b_0$ even, smooth, nonnegative, one near zero and zero in the collars. For $\delta>0$ all passages finish and the middle map $m_\delta$ is a diffeomorphism of $U$. Let $P_\delta$ be the exit and $A_\delta=JP_\delta$. At parameter zero their domain is $D$. All these maps are jointly smooth on the relatively open set
+\[
+ \mathcal D=\big(\{0\}\times D\big)\cup\big((0,1]\times U\big)
+ \ \subset\ [0,1]\times U
+\]
+\leavevmode\phantomsection\label{ueD1042}by transversality at the hits. The map $\mathcal A(\delta,x)=(\delta,A_\delta x)$ is a smooth involution of $\mathcal D$ and $m_\delta A_\delta=Jm_\delta$ by reversal.
+
+\leavevmode\phantomsection\label{ueD1045}On $\mathcal D$ the horizontal vector field $V_\delta=m_\delta^*X$ commutes with the involution in the sense that $(A_\delta)_*V_\delta=V_\delta$. Take smooth nonnegative bumps with compact supports in $\mathcal D$ whose positive sets cover it, and replace each bump $\psi_i$ by $\psi_i+\psi_i\circ\mathcal A$. Denote the resulting invariant functions by $a_i$. Choose positive coefficients $c_i$ so small that both $c_i a_i$ and $c_i a_i V_\delta$, extended by zero, have $C^i$ norms on the parameter product at most $2^{-i}$. These norms include parameter derivatives. Consequently
+\[
+ W^\delta=\sum_i c_i a_i(\delta,\cdot)V_\delta
+\]
+is jointly smooth, is zero off $\mathcal D$, and is a positive invariant scalar multiple of $V_\delta$ on $\mathcal D$. At $\delta=0$ it satisfies Lemma~\ref{slow}, since
+$d(h\circ m_0)(V_0)=dh(X)\circ m_0>0$ on $D$.
+
+Write $W^\delta_s$ for the time-$s$ map of this field. Glue by $W^\delta_1 J$ and pull back to $M_J$ by the collar diffeomorphism of Proposition~\ref{extend}, using $W^\delta_s$ there as well. Smooth dependence of these flows gives a smooth family on the fixed manifold. The original constant time rescaling is applied to every member.
+
+\leavevmode\phantomsection\label{ueD1054}For fixed $\delta>0$, the seam is a global section. In the entrance coordinates before the collar pullback its return satisfies
+\[
+ R_\delta=W^\delta_1 A_\delta,\qquad R_\delta^2=W^\delta_2.
+\]
+\leavevmode\phantomsection\label{ueD1058}The second identity uses the commutation just arranged. In middle coordinates the field is a positive time change of $X$. Its time-two map has only the critical points as nonwandering points by strict increase of $h$ elsewhere. At an equilibrium the linearization of the field is a positive multiple of the gradient linearization, so the time-two derivative is hyperbolic. Stable and unstable manifolds are those of the gradient, with unchanged transversality.
+
+\leavevmode\phantomsection\label{ueD1060}The return permutes the critical points in free pairs, and $h\circ m_\delta$ increases strictly at every other point. Hence its only nonwandering points are these two-cycles. The suspension has one hyperbolic periodic orbit for each critical point on $Q$. Its stable and unstable manifolds meet transversely, as can be checked on the section and then by adding the flow direction. The return time is positive and bounded for each fixed $\delta>0$, so wandering section neighborhoods give wandering flow boxes. This proves the Morse--Smale assertion.
+
+Every invariant law of a nonzero time map for $\delta>0$ is carried by those circles by recurrence. Each restriction is a rotation, so the entropy is zero. In Theorem~\ref{A}, as $\delta\downarrow0$, any weak limit of such laws for a fixed $t\ne0$ is $\phi^0_t$-invariant by uniform convergence of the maps. It must equal $\mu$. Apply the variational principle at $\delta>0$ and at zero to obtain \eqref{pressurejump}.
+\end{proof}
+
+\subsection{Which measures survive approximation?}\label{sel}
+The limiting flow may have many invariant probabilities even when the
+approximating flows have only a few closed orbits. We can choose which
+measures these orbits approach. We can also make the choice change
+infinitely often in one smooth family.
+
+\begin{prop}\label{select}
+\leavevmode\phantomsection\label{ueD1101}In Theorems~\ref{B} and~\ref{C},
+write $\mathcal S=\mathcal M(\phi^0)$ and let $E$ be its set of ergodic
+probabilities. Identify the prescribed measures with their realizations
+on the middle section. Put $I_{\delta,t}=\mathcal M(\phi^\delta_t)$.
+We use Hausdorff distance on compact sets of probabilities for a fixed
+metric inducing the weak-star topology. This distance is the least radius
+for which each set lies in the closed neighborhood of the other. All limits below are uniform
+over $0<|t|\le L$ for each finite $L>0$.
+
+\smallskip
+\noindent\textup{(i)} Given a nonempty finite list in $E$, we can
+choose the family in Theorem~\ref{Fmain} so that $I_{\delta,t}$ tends
+to its convex hull as $\delta\downarrow0$.
+
+\smallskip
+\noindent\textup{(ii)} \phantomsection\label{ueD1102}Fix a
+Morse--Smale gradient-like field on $Q$ with $m$ critical points, indexed by $1\le j\le m$.
+There is a single family in Theorem~\ref{Fmain} with $m$ closed orbits
+at each positive parameter such that every convex hull of at most $m$
+members of the weak-star closure $\overline E$ occurs as a subsequential
+limit of $I_{\delta,t}$. Every limit at bounded nonzero sampling times
+is the convex hull of at most $m$ members of $\mathcal S$.
+
+\smallskip
+\noindent\textup{(iii)} For the family in \textup{(ii)}, every continuous
+$f:M\to\R$ and any choice $0<|t(\delta)|\le L$, the set of limit values
+of $P_{\phi^\delta_{t(\delta)}}(f)$ is exactly
+\[
+ \left[\min_{\mu\in\mathcal S}\int f\,d\mu,\,
+       \max_{\mu\in\mathcal S}\int f\,d\mu\right].
+\]
+\end{prop}
+
+\begin{proof}
+First, $J$ preserves each law on $K$. Indeed the operation $*$ on words
+preserves each type. Reversal takes a word start to an end, and a shift
+by the word length minus one restores the start. The recovered phases
+in Lemma~\ref{recognize} therefore give the same conditional type
+distributions for the reversed and complemented law. These determine
+the law. The paired roof lengths agree and reflection preserves time
+measure in each fiber by \eqref{eq:clock}.
+
+\leavevmode\phantomsection\label{ueD1103}Choose $0<b<a$ with $a$ so small that
+$\chi=b_0=1$ on $|z|\le a$. There take $\rho(u,z)=z^2+r_0(u)$, where
+$r_0\ge0$ is smooth, $J$-invariant and vanishes precisely on $K$.
+Use the bump construction of Section~\ref{pass} and interpolate evenly
+to one near the ends. Keep the collar identification outside this
+strip. A marked critical point $v\in K$ in middle coordinates gives
+a closed orbit with successive middle hits $v,Jv$. During the central
+part of the first passage we have, before the constant time rescaling,
+\[
+ u(s)=Y_s v,\qquad z(s)=\sqrt\delta\tan(\sqrt\delta\,s),\qquad
+ |s|\le \delta^{-1/2}\arctan(a/\sqrt\delta),
+\]
+where $Y_s$ is the flow of $Y$. Indeed the horizontal coordinate stays
+in $K$. The other passage has the same formula with $Jv$.
+
+\leavevmode\phantomsection\label{ueD1104}Call $v$ generic in both
+directions for $\mu\in E$ if its forward and backward time averages
+agree with $\mu$ on all continuous functions. Such points have full
+$\mu$-measure by the ergodic theorem applied to a countable dense
+set of tests. Then $Jv$ has the same property. The normalized time
+measure of the circle converges to $\mu$. To see this, keep $b$ fixed.
+Time spent in $|z|\ge b$ is bounded independently of $\delta$ by the
+positive lower bound on the vertical speed there. The period diverges.
+By uniform continuity we can thus replace $f(u,z)$ by $f(u,0)$ in
+the two long intervals with vanishing error, first letting $\delta$
+tend to zero and then $b$ to zero. The two symmetric averages have
+the required limit.
+
+\leavevmode\phantomsection\label{ueD1105}Write $\omega_{j,\delta}$
+for normalized time on circle $j$, $1\le j\le m$. We claim that
+$I_{\delta,t}$ and the convex hull of these circle laws have Hausdorff
+distance tending uniformly to zero. This holds also for the varying
+marks below. Every sampled invariant law splits over the circles by
+recurrence. If $\nu_n$ is such a law on circle $j$ at parameter
+$\delta_n\downarrow0$ and time $t_n$, averaging over one sampling
+interval gives
+\[
+ \omega_{j,\delta_n}
+    =\int_0^1(\phi^{\delta_n}_{s|t_n|})_*\nu_n\,ds .
+\]
+Indeed the average is invariant under the whole flow on that circle.
+Pass to a subsequence with $|t_n|\to t_*$ and $\nu_n\to\nu$.
+When $t_*>0$, the limit $\nu$ is invariant under $\phi^0_{t_*}$
+and hence under the flow by Theorem~\ref{B}. When $t_*=0$ the limiting
+translations are the identity. Joint continuity gives the same limit
+$\nu$ for the right side in either case. Compactness, finiteness of
+the list and continuity of convex combinations prove one inclusion
+up to vanishing distance. The other inclusion holds exactly.
+
+For \textup{(i)} take sufficiently many critical points on $Q$.
+One can create a strict nondegenerate minimum in each of finitely many
+disjoint regular coordinate balls by inserting a quadratic well with
+a smooth cutoff, then make a small Morse perturbation retaining these
+minima and choose a Morse--Smale gradient. Assign each listed law at
+least once. Move the critical points as in Section~\ref{drift} to
+the projections of distinct pairs generic in both directions for their assigned laws.
+The measures have no atoms since the flow has no stationary points.
+The preceding estimates give \textup{(i)}.
+
+\leavevmode\phantomsection\label{ueD1106}For \textup{(ii)} start with
+fixed lifted critical pairs $v_j,Jv_j\in K$. Choose tuples
+$(\lambda_{1n},\ldots,\lambda_{mn})\in E^m$ whose every tail is dense
+in $(\overline E)^m$. In disjoint evenly covered balls about the
+projected marks, with radii shrinking to zero, move the marks by a
+smooth isotopy to projections of $v_{jn}$ generic in both directions
+for $\lambda_{jn}$. This is possible since every law has support $K$.
+Lift the isotopy from the identity, so it commutes with $J$. Use
+the corresponding lifts $v_{jn}$ near $v_j$.
+
+For each $n$ choose $\delta_n>0$ so small that at these marks each
+circle law differs from its target by less than $1/n$ in the fixed
+metric. The passage
+estimate allows this choice before the seam displacement is made,
+since the contribution outside the strip is uniformly bounded in
+time. Require $\delta_1<1/4$ and $\delta_{n+1}<\delta_n/4$.
+Run the $n$th isotopy with a smooth bump in the parameter supported
+in $(\delta_n/2,2\delta_n)$, taking values in $[0,1]$ and equal to one
+at $\delta_n$. Transport the field and Morse function by this isotopy,
+using the original ones elsewhere.
+
+\leavevmode\phantomsection\label{ueD1107}The transported field
+$X_\delta$ need not be smooth jointly at parameter zero on $K$. What we need
+is smoothness of $m_\delta^*X_\delta$ on $\mathcal D$. At every
+$(0,x)\in\mathcal D$ the middle point $m_0(x)$ lies outside $K$.
+In a neighborhood of this pair the middle points therefore miss all
+the shrinking supports for sufficiently small parameters. There the
+field is the original one. This proves the required smoothness.
+The symmetrization and choice of coefficients in Theorem~\ref{Fmain}
+now apply without change. At intermediate positive parameters the
+marks may leave $K$, which is harmless since every passage finishes.
+At $\delta_n$ the circle laws approximate the chosen tuple. Taking
+subsequences and repeating entries gives all the asserted convex hulls.
+Conversely along any convergent sequence of sets we can pass to a
+subsequence on which all $m$ circle laws converge. Their limits are
+flow-invariant, and the sampling estimate gives the converse bound.
+
+Finally the pressure at positive parameter differs by a quantity tending
+uniformly to zero from $\max_j\int f\,d\omega_{j,\delta}$ by the
+variational principle and zero entropy. This maximum is continuous
+in $\delta>0$ since the marked periodic orbits and their return
+times vary smoothly there. Every limit lies in the stated interval.
+Each endpoint is attained as a limit by taking a constant tuple
+of an ergodic optimizer in \textup{(ii)}. Such an optimizer exists
+since the maximizing or minimizing face is compact and has an extreme
+point. The intermediate value theorem gives the whole interval.
+\end{proof}
+
+\section*{Scope of the construction}
+
+The common support lies in a single hypersurface and is the only minimal set of each nonzero time map. Restricting a horseshoe to selected words would leave the other invariant probabilities of the ambient system in place. The reversible passage eliminates them.
+
+Sun \cite{Sun} discusses the unique ergodicity question for skew products. Theorem~\ref{A} answers Problem~3 of \cite{RH} as stated. The question with a full-support invariant probability remains separate. Our examples do not preserve smooth volume. Theorem~\ref{B} uses one fixed four-manifold. The local construction in \cite{LT} works on arbitrary closed manifolds of dimension at least three and gives counterexamples to Katok's intermediate-entropy conjecture there.
+
+\section*{How the question arose}
+The question arose in a search for connections among results indexed in Math Brain~\cite{MB,MathBrainRepo}. The search brought us to Problem~3 of Rodriguez Hertz and Rodriguez Hertz~\cite{RH}. We had used the same paper in our earlier work on cohomology-free dynamics~\cite{PS}. Here the construction uses reversal to prescribe the return through a cylinder and spacers to exclude nonzero eigenfrequencies.
+
+\section*{Acknowledgments}
+Multiple agents, Claude and Codex, used Math Brain~\cite{MB,MathBrainRepo} within the Brain framework~\cite{BrainFramework} to trace connections in smooth dynamics and check the arguments.
+
+\section*{Code and data availability}
+The \href{https://github.com/yspennstate/unique-ergodicity-and-positive-entropy-in-dimension-four}{paper repository} contains the \LaTeX{} source, including all figures. The proofs require no numerical data or computer calculations. See the \href{https://github.com/yspennstate/math-brain-public}{Math Brain repository}, the \href{https://github.com/yspennstate/brain-framework-public}{Brain framework} and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas} for the methods used to organize the search.
+
+\section*{Funding}
+
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). Joshua Paik's contribution was unfunded.
+
+\section*{Declaration of competing interest}
+
+Yitzchak Shmalo holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above. Joshua Paik has nothing to disclose.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project directed by Yitzchak Shmalo on the use of artificial intelligence in mathematics. The agents used Math Brain~\cite{MB,MathBrainRepo} within the Brain framework~\cite{BrainFramework} to follow links between problems, papers and earlier arguments. An OpenAI Codex agent following connections in that network found the question on positive entropy in the paper of Rodriguez Hertz and Rodriguez Hertz. That search led to this work. The references in this paper identify the statements used in the proofs.
+
+OpenAI Codex developed the constructions and arguments and drafted the manuscript. Separate Codex sessions examined the proofs against the manuscript and checked the formulation of the two questions in the cited papers. In particular, they checked that the entrance displacement excludes recurrent points outside the suspension, that the spacer choices exclude nonzero eigenfrequencies and that the passage from a flow to each nonzero time map preserves uniqueness. They also examined the realization of invariant measures and entropy, the obstruction for two temperatures and the approximation by Morse--Smale flows. Codex also developed the result on limits of circle measures in Section~\ref{sel}. Codex prepared the figures in \LaTeX{} and compiled the table of notation. Two separate readings with Anthropic Claude covered Sections 1--5 and 6--12 of the draft. No proof assistant was used. The authors are responsible for the mathematical statements and for decisions on publication.
+
+\section*{Correspondence}
+Yitzchak Shmalo, \texttt{yitzchak.shmalo@mail.huji.ac.il}.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength\itemsep{4pt}
+\bibitem{Ab} L. M. Abramov. \emph{On the entropy of a flow}. Dokl. Akad. Nauk SSSR 128 (1959), 873--875.
+\bibitem{BCL} F. B\'eguin, S. Crovisier and F. Le Roux. \emph{Construction of curious minimal uniquely ergodic homeomorphisms on manifolds: the Denjoy--Rees technique}. Ann. Sci. \'Ecole Norm. Sup. (4) 40 (2007), 251--308. \doi{10.1016/j.ansens.2007.01.001}.
+\bibitem{BOB} S. Ben Ovadia and D. Burguet. \emph{Generalized $u$-Gibbs measures for $C^\infty$ diffeomorphisms}. \href{https://arxiv.org/abs/2506.18238v2}{arXiv:2506.18238v2}, 2026.
+\bibitem{DS} T. Downarowicz and J. Serafin. \emph{Possible entropy functions}. Israel J. Math. 135 (2003), 221--250. \doi{10.1007/BF02776059}.
+\bibitem{Ed} D. A. Edwards. \href{https://www.dml.cz/manakin/handle/10338.dmlcz/700815}{\emph{On separation and approximation of real functions defined on a Choquet simplex}}. In \emph{General Topology and its Relations to Modern Analysis and Algebra}, Proc. Second Prague Topological Symposium, 1966, Academia, Prague, 1967, 122--128.
+\bibitem{HK} F. Hahn and Y. Katznelson. \emph{On the entropy of uniquely ergodic transformations}. Trans. Amer. Math. Soc. 126 (1967), 335--360. \doi{10.1090/S0002-9947-1967-0207959-1}.
+\bibitem{Hedges} C. E. Hedges. \emph{On the equivalence of equilibrium and freezing states in dynamical systems}. \href{https://arxiv.org/abs/2412.05639}{arXiv:2412.05639}.
+\bibitem{Herman} M. Herman. \href{https://www.imj-prg.fr/wp-content/uploads/2020/prix/herman1998.pdf\#page=6}{\emph{Some open problems in dynamical systems}}. Doc. Math., Extra Volume ICM 1998, II, 797--808.
+\bibitem{HLT} X. Hou, W. Lin and X. Tian. \emph{Complete realization of multifractal entropy spectra and pressure functions}. \href{https://arxiv.org/abs/2605.20617}{arXiv:2605.20617}, 2026.
+\bibitem{IP} R. B. Israel and R. R. Phelps. \emph{Some convexity questions arising in statistical mechanics}. Math. Scand. 54 (1984), 133--156. \doi{10.7146/math.scand.a-12048}.
+
+\bibitem{Kechris} A. S. Kechris. \emph{Classical Descriptive Set Theory}. Graduate Texts in Mathematics 156, Springer, 1995.
+\bibitem{KQ} T. Kucherenko and A. Quas. \emph{Flexibility of the pressure function}. Comm. Math. Phys. 395 (2022), 1431--1461. \href{https://arxiv.org/pdf/2108.00451\#page=36}{Section 8, Question 2}.
+\bibitem{LS} Y. Lima and O. M. Sarig. \emph{Symbolic dynamics for three-dimensional flows with positive topological entropy}. J. Eur. Math. Soc. 21 (2019), 199--256. \doi{10.4171/JEMS/834}.
+\bibitem{LT} W. Lin and X. Tian. \emph{Realizing prescribed entropy functions by smooth diffeomorphisms of closed manifolds of dimension at least three}. \href{https://arxiv.org/abs/2608.15825v2}{arXiv:2608.15825v2}, 2026.
+\bibitem{New} S. E. Newhouse. \emph{Continuity properties of entropy}. Ann. of Math. 129 (1989), 215--235. \doi{10.2307/1971492}.
+\bibitem{PS} J. Paik and Y. Shmalo. \href{https://github.com/yspennstate/endpoint-estimates-for-cohomology-free-dynamics-and-katoks-conjecture-in-dimension-four/blob/3beb38a20f014996ae19d304212d3e66122f096c/endpoint-estimates-for-cohomology-free-dynamics-and-katoks-conjecture-in-dimension-four.tex}{\emph{Endpoint estimates for cohomology-free dynamics and Katok's conjecture in dimension four}}. Preprint, 17 December 2026.
+\bibitem{RH} F. Rodriguez Hertz and J. Rodriguez Hertz. \emph{Cohomology free systems and the first Betti number}. Discrete Contin. Dyn. Syst. 15 (2006), 193--196. \doi{10.3934/dcds.2006.15.193}. \href{https://arxiv.org/pdf/math/0609368v2\#page=4}{Problem 3, preprint p.~4}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, software repository, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MB} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \href{https://doi.org/10.5281/zenodo.24156239}{Zenodo, record 24156239}. \href{https://github.com/yspennstate/math-brain-shared-auditable-memory}{Source files}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain}, software repository, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{Smale} S. Smale. \emph{On gradient dynamical systems}. Ann. of Math. 74 (1961), 199--206.
+\bibitem{Sun} P. Sun. \emph{Zero-entropy invariant measures for skew product diffeomorphisms}. Ergodic Theory Dynam. Systems 30 (2010), 923--930. \doi{10.1017/S0143385709000376}.
+\bibitem{Wal} P. Walters. \emph{An Introduction to Ergodic Theory}. Graduate Texts in Mathematics 79, Springer, 1982.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+The section numbers link to the relevant sections. The page numbers link to the passages that introduce the notation. We list different uses of the same letter separately.
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.270\linewidth}>{\raggedright\arraybackslash}p{.519\linewidth}rr@{}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table of notation, continued}}\\[3pt]
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\text{unique ergodicity}$ & There is exactly one invariant Borel probability. For a flow, invariance here is under every time. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD61]{p.~\pageref*{ueD61}} \\
+$\text{Borel probability}$ & Probability defined on the sigma algebra generated by the open sets. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD61]{p.~\pageref*{ueD61}} \\
+$M$ & The fixed closed connected orientable four-manifold. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD64]{p.~\pageref*{ueD64}} \\
+$H$ & Prescribed positive entropy of the time-one map. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD64]{p.~\pageref*{ueD64}} \\
+$C^\infty$ & Smoothness of every finite order. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD64]{p.~\pageref*{ueD64}} \\
+$\Phi,\ \Phi_t$ & The rescaled flow in Theorem A and its map at time $t$. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD64]{p.~\pageref*{ueD64}} \\
+$\mu$ & The unique probability invariant under each nonzero time map in Theorem A. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD64]{p.~\pageref*{ueD64}} \\
+$(\Phi_t)_*\nu$ & Pushforward of a candidate probability $\nu$ by the time map. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD64]{p.~\pageref*{ueD64}} \\
+$\htop(T),\ h_\mu(T)$ & Topological entropy of $T$ and its metric entropy for $\mu$. Logarithms are natural unless a base is specified. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD64]{p.~\pageref*{ueD64}} \\
+$t,\ \nu$ & Real time parameter and a test probability on $M$ in the uniqueness statement. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD64]{p.~\pageref*{ueD64}} \\
+$\text{nonsingular flow}$ & Flow with nowhere vanishing generating vector field. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD64]{p.~\pageref*{ueD64}} \\
+$\text{minimal set}$ & A nonempty compact invariant set with every orbit dense in it. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD69]{p.~\pageref*{ueD69}} \\
+$\text{weak mixing}$ & Ergodicity with no nonconstant eigenfunctions of the flow. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD69]{p.~\pageref*{ueD69}} \\
+$\text{Riemannian volume}$ & Volume measure from a smooth Riemannian metric. Its null sets are independent of the metric. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD69]{p.~\pageref*{ueD69}} \\
+$\text{periodic orbit}$ & Orbit returning to its starting point after some positive time. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD69]{p.~\pageref*{ueD69}} \\
+$\text{diffeomorphism}$ & Smooth bijection with smooth inverse. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD72]{p.~\pageref*{ueD72}} \\
+$\text{isotopic}$ & Connected by a continuous path of diffeomorphisms. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD72]{p.~\pageref*{ueD72}} \\
+$K,\ U$ & In the passage construction, the prescribed invariant set and the manifold carrying it. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD81]{p.~\pageref*{ueD81}} \\
+$z$ & Height in the cylinder, with $z=0$ the middle. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD81]{p.~\pageref*{ueD81}} \\
+$m,\ Jm,\ m'$ & A middle crossing, its image under reversal and the next crossing with displacement in Figure 1. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD83]{p.~\pageref*{ueD83}} \\
+$h$ & Smooth function unchanged by the involution, with all critical points in $K$. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD113]{p.~\pageref*{ueD113}} \\
+$\mathcal M(T)$ & Invariant Borel probabilities of a map or flow $T$, with the weak topology. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD117]{p.~\pageref*{ueD117}} \\
+weak topology & Convergence against every continuous real test function. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD117]{p.~\pageref*{ueD117}} \\
+$S,\ p$ & The prescribed compact metrizable Choquet simplex and a point in it. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD120]{p.~\pageref*{ueD120}} \\
+$e(p)$ & Bounded affine upper semicontinuous entropy function on the simplex. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD120]{p.~\pageref*{ueD120}} \\
+$\Psi,\ \Psi_t$ & Smooth flow realizing $S$ and its time-$t$ map. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD120]{p.~\pageref*{ueD120}} \\
+$\mu_p$ & Invariant law corresponding to $p$ under the affine homeomorphism in Theorem~B. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD120]{p.~\pageref*{ueD120}} \\
+$\text{Choquet simplex}$ & Compact convex set with a unique representing probability on its extreme points for each point. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD120]{p.~\pageref*{ueD120}} \\
+$\text{affine map}$ & Map preserving convex combinations. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD120]{p.~\pageref*{ueD120}} \\
+$\text{upper semicontinuity}$ & The value at a limit is at least the upper limit of the values. & \hyperref[intro]{\S\ref*{intro}} & \hyperref[ueD120]{p.~\pageref*{ueD120}} \\
+$\text{recurrence}$ & Return arbitrarily close to the starting point along positive times tending to infinity. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD134]{p.~\pageref*{ueD134}} \\
+$J,\ J_*Y$ & Free smooth involution of $U$ and its pushforward of the field $Y$. The identity $J_*Y=-Y$ reverses time. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD134]{p.~\pageref*{ueD134}} \\
+$Y$ & Horizontal vector field on $U$, nonzero on $K$. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD134]{p.~\pageref*{ueD134}} \\
+$\text{free involution}$ & A map squaring to the identity and having no fixed points. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD134]{p.~\pageref*{ueD134}} \\
+$M_J$ & Mapping torus obtained by identifying the top with the bottom by $J$. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD137]{p.~\pageref*{ueD137}} \\
+$u,\ \dot u,\ \dot z$ & Horizontal position and the time derivatives of position and height. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD142]{p.~\pageref*{ueD142}} \\
+$\chi(z)$ & Even horizontal cutoff, one near the middle and zero in the end collars. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD142]{p.~\pageref*{ueD142}} \\
+$\rho(u,z)$ & Height speed. It vanishes precisely on $K\times\{0\}$. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD142]{p.~\pageref*{ueD142}} \\
+$(Ju,-z)$ & Image of $(u,z)$ under the reversing involution on the cylinder. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD150]{p.~\pageref*{ueD150}} \\
+$D$ & Bottom coordinates from which a passage finishes in finite positive time. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD152]{p.~\pageref*{ueD152}} \\
+$P(x),\ m(x)$ & Top and middle coordinates reached from entrance $x\in D$. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD152]{p.~\pageref*{ueD152}} \\
+$A=J\circ P$ & Return to the entrance under the original gluing. This is an involution of $D$. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD154]{p.~\pageref*{ueD154}} \\
+$\eta$ & Positive height reached just after a transverse crossing. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD160]{p.~\pageref*{ueD160}} \\
+$\id$ & Identity map on the indicated space. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD162]{p.~\pageref*{ueD162}} \\
+$Q=U/\langle J\rangle$ & Quotient by the free involution, on which a Morse function is chosen. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD168]{p.~\pageref*{ueD168}} \\
+$dh(v)$ & Differential of the lifted Morse function at $v$. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD168]{p.~\pageref*{ueD168}} \\
+$\text{Morse function}$ & Smooth real function with nonsingular Hessian at every critical point. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD168]{p.~\pageref*{ueD168}} \\
+$g=h\circ m$ & Function on entrances preserved by $A$ and strictly increased by the new return. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD172]{p.~\pageref*{ueD172}} \\
+$W,\ W_s$ & Smooth displacement field vanishing off $D$, and its time-$s$ map. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD175]{p.~\pageref*{ueD175}} \\
+$dg(W)$ & Directional derivative of the middle height along the vector field. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD175]{p.~\pageref*{ueD175}} \\
+$\psi_i,\ V_i$ & Nonnegative bumps compactly supported in $D$ and their products with the gradient of $g$. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD178]{p.~\pageref*{ueD178}} \\
+$\nabla g,\ \eps_i$ & Metric gradient and positive coefficients making the field series converge smoothly. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD178]{p.~\pageref*{ueD178}} \\
+$\|\cdot\|_{C^i(U)}$ & Norm controlling derivatives through order $i$ on the compact manifold. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD178]{p.~\pageref*{ueD178}} \\
+$G=W_1\circ J$ & Modified identification of the two ends. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD184]{p.~\pageref*{ueD184}} \\
+$R=G\circ P$ & First return to the seam for the modified gluing, on $D$. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD184]{p.~\pageref*{ueD184}} \\
+$\text{seam}$ & The transverse copy of the bottom in the glued manifold. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD184]{p.~\pageref*{ueD184}} \\
+$\partial_z$ & Vertical unit coordinate field near the two ends. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD184]{p.~\pageref*{ueD184}} \\
+$\theta(z)$ & Collar parameter varying from $-1$ at the bottom to zero near the middle and top. & \hyperref[pass]{\S\ref*{pass}} & \hyperref[ueD193]{p.~\pageref*{ueD193}} \\
+$\T^2,\ v=(x,y)$ & The quotient $\R^2/\Z^2$ and a point in torus coordinates. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD199]{p.~\pageref*{ueD199}} \\
+$B,\ F$ & The integer matrix of determinant one and its torus automorphism. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD199]{p.~\pageref*{ueD199}} \\
+$I$ & Free affine reversal of the torus, translating one coordinate and reflecting the other. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD199]{p.~\pageref*{ueD199}} \\
+$\R,\ \Z$ & The real numbers and the integers. A superscript denotes a Cartesian power. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD199]{p.~\pageref*{ueD199}} \\
+$x,\ y$ & Coordinates of a point of the torus modulo the integer lattice. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD199]{p.~\pageref*{ueD199}} \\
+$F^j I$ & Reversing involution obtained by composing $I$ with the $j$-th iterate of $F$. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD204]{p.~\pageref*{ueD204}} \\
+$\A,\ i,\ \bar i$ & Eight-letter alphabet, a letter and its paired letter. Applying the bar twice restores the letter. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD206]{p.~\pageref*{ueD206}} \\
+$\Sigma,\ w_k$ & Two-sided words with no adjacent partners, and the symbol of a word at position $k$. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD206]{p.~\pageref*{ueD206}} \\
+$\sigma,\ \iota$ & Left shift and reversal with every letter replaced by its partner. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD206]{p.~\pageref*{ueD206}} \\
+$N,\ \pi$ & Common number of torus steps per letter and the equivariant embedding of $\Sigma$. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD209]{p.~\pageref*{ueD209}} \\
+$\text{equivariance}$ & The embedding intertwines the shift with the indicated iterate and the reversal with the affine involution. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD209]{p.~\pageref*{ueD209}} \\
+$p_i,\ \delta$ & Anchors of the eight letters and their common shadowing radius. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD216]{p.~\pageref*{ueD216}} \\
+$x_j,\ e_j$ & Pseudo-orbit and the small lifted error from $Fx_j$ to $x_{j+1}$. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD216]{p.~\pageref*{ueD216}} \\
+$B_s,\ B_u$ & Restrictions to the stable and unstable eigenlines. Superscripts $s,u$ indicate components on them. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD216]{p.~\pageref*{ueD216}} \\
+$v_j^s,\ v_j^u$ & Stable and unstable corrections which turn a pseudo-orbit into an orbit. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD216]{p.~\pageref*{ueD216}} \\
+$\norm B$ & Euclidean operator norm of the matrix. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD216]{p.~\pageref*{ueD216}} \\
+$\text{shadowing}$ & Following a pseudo-orbit within the prescribed error by a single true orbit. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD216]{p.~\pageref*{ueD216}} \\
+$v_j=v_j^s+v_j^u$ & Correction vector for the shadowing orbit, split into stable and unstable components. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD216]{p.~\pageref*{ueD216}} \\
+$B^{\mathsf T},\ k$ & Transpose matrix and nonzero integer frequency in the mixing argument. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD223]{p.~\pageref*{ueD223}} \\
+$B^{-1}$ & Inverse matrix used when reversing a path segment. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD223]{p.~\pageref*{ueD223}} \\
+$\text{mixing of }F$ & For area measure the mass of one set intersected with a distant iterate of another tends to the product of their masses. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD223]{p.~\pageref*{ueD223}} \\
+$ij,\ \bar j\bar i$ & A directed admissible edge and its reverse with paired letters. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD225]{p.~\pageref*{ueD225}} \\
+$L=F^N$ & Return map used to identify the ends of the torus cylinder. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD231]{p.~\pageref*{ueD231}} \\
+$U,\ [v,s]$ & The three-manifold used from here on and the class at fiber coordinate $s$ above $v$. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD231]{p.~\pageref*{ueD231}} \\
+$J[v,s]$ & The specific reversal of $U$ induced by $I$ and reflection of the fiber. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD231]{p.~\pageref*{ueD231}} \\
+$s$ & Vertical coordinate in the torus mapping cylinder before identification of its ends. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD231]{p.~\pageref*{ueD231}} \\
+$LI$ & Involution on the bottom coordinates obtained by applying $I$ and then $L$. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD236]{p.~\pageref*{ueD236}} \\
+$r_i,\ r_{\bar i}$ & Common positive travel time for a letter and its partner. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD238]{p.~\pageref*{ueD238}} \\
+$\alpha(v),\ \eta(s)$ & Smooth clock coefficient on the torus and even bump of integral one on the fiber. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD238]{p.~\pageref*{ueD238}} \\
+$Y,\ \partial_s$ & Reparametrized vertical field and the unit coordinate field. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD238]{p.~\pageref*{ueD238}} \\
+$Z,\ K_Z$ & Infinite reversal-invariant subshift and its compact suspended copy. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD260]{p.~\pageref*{ueD260}} \\
+$\text{subshift}$ & Closed shift-invariant collection of two-sided sequences on a finite alphabet. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD260]{p.~\pageref*{ueD260}} \\
+$r(w)=r_{w_0}$ & Roof function giving the travel time in the fiber of $w$. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD264]{p.~\pageref*{ueD264}} \\
+$\text{suspension}$ & Identify the top of each time interval with the bottom over the shifted word. & \hyperref[torus]{\S\ref*{torus}} & \hyperref[ueD264]{p.~\pageref*{ueD264}} \\
+$\B$ & Six allowed spacer letters, excluding $a$ and $\bar a$. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD276]{p.~\pageref*{ueD276}} \\
+$w^*$ & Finite word read backwards and with every letter paired. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD276]{p.~\pageref*{ueD276}} \\
+$\W_n,\ q_n,\ \ell_n$ & Family of level-$n$ words, its size and the common word length. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD276]{p.~\pageref*{ueD276}} \\
+$w_j,\ s_j$ & Child at place $j$ in a permutation and the single spacer following it when present. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD276]{p.~\pageref*{ueD276}} \\
+$\text{spacer}$ & Single letter between consecutive blocks. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD276]{p.~\pageref*{ueD276}} \\
+$u_1,\ldots,u_4$ & Interior letters from $b,c,d$ in an unbarred first-level word. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD276]{p.~\pageref*{ueD276}} \\
+$a,b,c,d$ & Representatives of the four pairs of letters. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD276]{p.~\pageref*{ueD276}} \\
+$q_1,\ \ell_1$ & Number and length of the first-level words, respectively $162$ and $6$. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD276]{p.~\pageref*{ueD276}} \\
+$\W_1$ & Initial family containing all 81 unbarred words and their reversed partners. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD276]{p.~\pageref*{ueD276}} \\
+$Z_n,\ Z$ & Shifted concatenations at level $n$ and their nested intersection for Theorem A. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD286]{p.~\pageref*{ueD286}} \\
+$\nu$ & Unique invariant shift law on this intersection. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD289]{p.~\pageref*{ueD289}} \\
+$u s v$ & Two consecutive level words with their intervening letter. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD292]{p.~\pageref*{ueD292}} \\
+$k$ & Length of the test word in the uniform count estimate. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD294]{p.~\pageref*{ueD294}} \\
+$\text{cylinder}$ & Set of sequences agreeing with a fixed word on a specified coordinate window. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD294]{p.~\pageref*{ueD294}} \\
+variational principle & Topological entropy is the supremum of the entropies of invariant probabilities. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD301]{p.~\pageref*{ueD301}} \\
+$\text{word-count formula}$ & Topological entropy equals the limiting logarithm of the number of words divided by their length. & \hyperref[words]{\S\ref*{words}} & \hyperref[ueD301]{p.~\pageref*{ueD301}} \\
+$r_a,r_b,r_c,r_d$ & The four clock values $1,1,1+\sqrt2,1+\sqrt3$ used to rule out nonzero eigenfrequencies. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD307]{p.~\pageref*{ueD307}} \\
+$\mu,\ \int r\,d\nu$ & Suspension probability and its normalizing mean roof time. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD312]{p.~\pageref*{ueD312}} \\
+$\lambda,\ f$ & Proposed nonzero eigenfrequency and its unit-modulus function on the base. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD318]{p.~\pageref*{ueD318}} \\
+$\mathrm i$ & Imaginary unit in the suspension eigenfunction equation. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD318]{p.~\pageref*{ueD318}} \\
+$e^{\mathrm i\lambda r(w)}$ & Unit complex factor acquired by traversing the fiber of the current word. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD318]{p.~\pageref*{ueD318}} \\
+$u$ & Time measured along a single fiber in the eigenfunction argument. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD322]{p.~\pageref*{ueD322}} \\
+$g,\ [-k,k]$ & Unit-modulus cylinder approximation and its finite coordinate window. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD324]{p.~\pageref*{ueD324}} \\
+$S_m r$ & Sum of roof values along $m$ successive shifts starting at the present word. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD324]{p.~\pageref*{ueD324}} \\
+$L^2(\nu),\ \|\cdot\|_2$ & Space of square-integrable functions on the base with law $\nu$, and its norm. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD324]{p.~\pageref*{ueD324}} \\
+$m=\ell_n+1$ & Shift from an offset inside one word to the same offset in its neighbor. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD346]{p.~\pageref*{ueD346}} \\
+$V_\lambda$ & Variance of the spacer phase over the six choices, strictly positive for nonzero frequency. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD346]{p.~\pageref*{ueD346}} \\
+$\phi,\ \phi_t$ & Flow of Theorem A before constant rescaling, and its time maps. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD365]{p.~\pageref*{ueD365}} \\
+Abramov's formula & The entropy per unit suspension time is the base entropy divided by the mean roof. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD365]{p.~\pageref*{ueD365}} \\
+$L^2(M,\mu)$ & Space of square-integrable functions on the manifold for the invariant probability $\mu$. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD371]{p.~\pageref*{ueD371}} \\
+$\xi$ & Probability invariant under one fixed time map in the uniqueness argument. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD373]{p.~\pageref*{ueD373}} \\
+$\Phi_t=\phi_{tH/h_\mu(\phi_1)}$ & Time change giving the prescribed entropy. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD373]{p.~\pageref*{ueD373}} \\
+$\text{extreme law}$ & Invariant probability that has no nontrivial decomposition into two different invariant probabilities. & \hyperref[time]{\S\ref*{time}} & \hyperref[ueD373]{p.~\pageref*{ueD373}} \\
+$\Lambda$ & Expanding eigenvalue $3+2\sqrt2$ of $B$. The other eigenvalue is $\Lambda^{-1}$. & \hyperref[derivative]{\S\ref*{derivative}} & \hyperref[ueD386]{p.~\pageref*{ueD386}} \\
+$\text{Lyapunov exponent}$ & Exponential growth rate of the derivative on a tangent direction, with time measured in the specified clock. & \hyperref[derivative]{\S\ref*{derivative}} & \hyperref[ueD386]{p.~\pageref*{ueD386}} \\
+$m$ & Number of section crossings in a derivative calculation. & \hyperref[derivative]{\S\ref*{derivative}} & \hyperref[ueD395]{p.~\pageref*{ueD395}} \\
+$\gamma$ & Positive Lyapunov exponent in Figure 4. Its negative is the contracting exponent. & \hyperref[derivative]{\S\ref*{derivative}} & \hyperref[ueD410]{p.~\pageref*{ueD410}} \\
+$\lambda$ & Lyapunov exponent axis in the exponent diagram. & \hyperref[derivative]{\S\ref*{derivative}} & \hyperref[ueD410]{p.~\pageref*{ueD410}} \\
+$f,\ n,\ x$ & Continuous test, number of iterates and starting point for uniform time averages. & \hyperref[derivative]{\S\ref*{derivative}} & \hyperref[ueD414]{p.~\pageref*{ueD414}} \\
+ergodic decomposition & Representation of an invariant probability as a mixture of ergodic probabilities. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD425]{p.~\pageref*{ueD425}} \\
+$\text{Newhouse's theorem}$ & Upper semicontinuity of the entropy function for a smooth map of a closed manifold. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD425]{p.~\pageref*{ueD425}} \\
+$X,\ \sigma_X$ & Minimal input subshift and its shift in the realization of the simplex. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD427]{p.~\pageref*{ueD427}} \\
+$\nu_p$ & Input invariant probability corresponding to $p\in S$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD427]{p.~\pageref*{ueD427}} \\
+$\beta$ & Positive entropy scaling factor for the recoding. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD434]{p.~\pageref*{ueD434}} \\
+$Z,\ \xi_\nu$ & Output subshift of the simplex construction and the output law associated to $\nu$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD434]{p.~\pageref*{ueD434}} \\
+$H_\nu(n)$ & Shannon entropy of the length-$n$ word under $\nu$, in natural units. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD465]{p.~\pageref*{ueD465}} \\
+$\nu$ & Stationary input law whose block frequencies determine the coding rate. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD465]{p.~\pageref*{ueD465}} \\
+$c(w),\ |w|,\ C$ & Subadditive description cost, word length and uniform linear bound on cost per letter. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD468]{p.~\pageref*{ueD468}} \\
+$x_{[0,n)}$ & The word at positions $0$ through $n-1$. The right endpoint is excluded. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD468]{p.~\pageref*{ueD468}} \\
+$k,\ m,\ a_u$ & Block size, number of full disjoint blocks and count of block $u$ in a description. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD474]{p.~\pageref*{ueD474}} \\
+$\lfloor\cdot\rfloor,\ \lceil\cdot\rceil$ & Rounding down and up to an integer. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD474]{p.~\pageref*{ueD474}} \\
+$\log_2$ & Logarithm to base two for binary descriptions. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD474]{p.~\pageref*{ueD474}} \\
+$\prod_u a_u!$ & Product of factorials of the multiplicities in the histogram used for ranking lists. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD474]{p.~\pageref*{ueD474}} \\
+prefix-free & No complete description is a proper initial segment of another. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD474]{p.~\pageref*{ueD474}} \\
+$L(w),\ \varnothing$ & Shortest description length in bits and the empty word. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD480]{p.~\pageref*{ueD480}} \\
+$\eps_i$ & Geometrically decreasing slack in the word growth rate. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD485]{p.~\pageref*{ueD485}} \\
+$V_i,\ n_i$ & Input word types at level $i$ and their length. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD485]{p.~\pageref*{ueD485}} \\
+$d_i(w)$ & Target rate from the scaled cost of type $w$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD485]{p.~\pageref*{ueD485}} \\
+$\Delta(V)$ & Probability vectors on the finite set $V$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD494]{p.~\pageref*{ueD494}} \\
+$A_i(w,v)$ & Fraction of all length-$n_i$ subwords of parent type $v$ equal to $w$, counting overlaps. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD494]{p.~\pageref*{ueD494}} \\
+$B_i,\ \eta_i$ & Positive rational approximation to $A_i$ with distinct columns and its column error bound. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD498]{p.~\pageref*{ueD498}} \\
+$\|\cdot\|_1$ & Sum of absolute entries, also used for errors in pair distributions. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD498]{p.~\pageref*{ueD498}} \\
+$\text{column stochastic}$ & Entries are nonnegative and each column sums to one. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD498]{p.~\pageref*{ueD498}} \\
+$\ell^1$ & Finite-vector norm obtained by summing absolute coordinate values. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD498]{p.~\pageref*{ueD498}} \\
+$p_i$ & Level-$i$ probability vector in the inverse limit. In the output it is a type law at a word start. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD504]{p.~\pageref*{ueD504}} \\
+inverse limit & Space of compatible sequences of probability vectors under the connecting maps. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD504]{p.~\pageref*{ueD504}} \\
+$a_i$ & Compatible probability vector for the original matrices $A_i$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD510]{p.~\pageref*{ueD510}} \\
+$\text{total variation}$ & Largest absolute difference of probabilities assigned to the same event. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD510]{p.~\pageref*{ueD510}} \\
+$q_i(w)$ & Number of output words of type $w$, chosen even to include paired reversals. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD520]{p.~\pageref*{ueD520}} \\
+$M_i$ & Level length including the five-letter spacer at its end. The word itself has length $M_i-5$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD520]{p.~\pageref*{ueD520}} \\
+$\text{word family}$ & Set of admissible output words indexed by a fixed input word. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD520]{p.~\pageref*{ueD520}} \\
+$i,\ w$ & Construction level and an input word at that level serving as a type of output words. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD520]{p.~\pageref*{ueD520}} \\
+$k_i$ & Number of level-$i$ children inside a parent at the next level. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD527]{p.~\pageref*{ueD527}} \\
+$\pi_v(u)$ & Prescribed fraction of child $u$ in a parent of type $v$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD527]{p.~\pageref*{ueD527}} \\
+$u,\ v$ & Individual output child and the input type of its parent. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD527]{p.~\pageref*{ueD527}} \\
+$M_{i+1}$ & Length at the next level, including the terminal spacer. It equals $k_i M_i$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD527]{p.~\pageref*{ueD527}} \\
+$s,\ m_i$ & Spacer type and the central marker recording level parity, with bars ignored. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD531]{p.~\pageref*{ueD531}} \\
+five-letter spacer & An inserted word $b\,s\,m_i\,s\,b$ or its barred counterpart between successive children. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD531]{p.~\pageref*{ueD531}} \\
+$T_i$ & Total roof time for a level-$i$ word, excluding the final spacer. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD538]{p.~\pageref*{ueD538}} \\
+$D_{i,s}$ & Time from a child start to the next one across an internal spacer of type $s$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD538]{p.~\pageref*{ueD538}} \\
+$P,\ E_s(P)$ & Individual parent word and its ordered neighboring child pairs across spacers of type $s$, with multiplicities. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD564]{p.~\pageref*{ueD564}} \\
+$n_s$ & Number of such edges in each parent at this level. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD564]{p.~\pageref*{ueD564}} \\
+$\delta_{(u,u')}$ & Point mass at an ordered child pair. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD564]{p.~\pageref*{ueD564}} \\
+$\pi_v\otimes\pi_v$ & Product law of two independent draws from the same prescribed child distribution. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD564]{p.~\pageref*{ueD564}} \\
+$O(1/k_i)$ & A quantity bounded in magnitude by a constant times $1/k_i$ as the number of children increases at a fixed level. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD576]{p.~\pageref*{ueD576}} \\
+$n_s\sim k_i/3$ & The ratio tends to one as the number of children grows. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD576]{p.~\pageref*{ueD576}} \\
+$H(\pi_v),\ o(1)$ & Shannon entropy of the child distribution and a quantity tending to zero at the fixed level. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD580]{p.~\pageref*{ueD580}} \\
+$Y_i,\ Y$ & Subshifts with level-$i$ decompositions and their intersection, before restriction to the common support. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD592]{p.~\pageref*{ueD592}} \\
+$\text{phase modulo }M_i$ & Residue of the starts of level-$i$ words, determined from finitely many coordinates. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD595]{p.~\pageref*{ueD595}} \\
+$\xi$ & Invariant probability in the output system before restriction. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD600]{p.~\pageref*{ueD600}} \\
+$\Pr_\xi$ & Probability under $\xi$. The vertical bar denotes conditioning. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD600]{p.~\pageref*{ueD600}} \\
+$\ell,\ Z$ & Length of a cylinder test and the support common to all output laws. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD630]{p.~\pageref*{ueD630}} \\
+$\text{support}$ & Closed set of points whose every neighborhood has positive probability. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD630]{p.~\pageref*{ueD630}} \\
+$H_i$ & Entropy of the individual level word conditioned on a start, without the spacer. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD632]{p.~\pageref*{ueD632}} \\
+$\xi_i$ & Output law conditioned on a start of a level-$i$ word. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD644]{p.~\pageref*{ueD644}} \\
+$H_{(\sigma^j)_*\xi_i}(\ell)$ & Length-$\ell$ block entropy measured at offset $j$ from a conditioned start. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD644]{p.~\pageref*{ueD644}} \\
+$\bar r$ & Common mean roof time of all output laws. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD655]{p.~\pageref*{ueD655}} \\
+$\text{roof crossing}$ & One passage to the next base point in the suspension. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD655]{p.~\pageref*{ueD655}} \\
+$f,\ \lambda$ & Unit-modulus base function and proposed eigenfrequency for a general ergodic output law. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD661]{p.~\pageref*{ueD661}} \\
+$g,\ \ell,\ \delta$ & Cylinder approximation, radius of its window and tolerance in mean absolute error. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD661]{p.~\pageref*{ueD661}} \\
+$\mathrm i$ & Imaginary unit in the phase factors. The index $i$ without upright type denotes the level. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD661]{p.~\pageref*{ueD661}} \\
+$L^1(\xi)$ & Integrable functions modulo equality $\xi$-almost everywhere. The norm integrates the absolute value. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD661]{p.~\pageref*{ueD661}} \\
+$j,\ A_j(u)$ & Interior offset and the phase-corrected cylinder value in child $u$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD663]{p.~\pageref*{ueD663}} \\
+$z_s$ & Phase factor acquired from one child start to the next across a spacer of type $s$. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD663]{p.~\pageref*{ueD663}} \\
+$U,V,V',\ \mathbb E$ & Three independent copies of the unit complex value, and expectation in the pair comparison. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD677]{p.~\pageref*{ueD677}} \\
+$\phi,\ \Psi_t$ & Unscaled realization flow and its rescaled time map for Theorem B. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD694]{p.~\pageref*{ueD694}} \\
+$\zeta,\ \widehat\zeta$ & Ergodic time-map law and its average under the flow over one time interval. & \hyperref[spec]{\S\ref*{spec}} & \hyperref[ueD700]{p.~\pageref*{ueD700}} \\
+$\Hh(T)$ & Set of entropies of ergodic invariant probabilities. For flows use time-one entropy. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD719]{p.~\pageref*{ueD719}} \\
+$\operatorname{ex} S$ & Extreme points of a simplex. For invariant laws these are the ergodic laws. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD719]{p.~\pageref*{ueD719}} \\
+$\mathbb N,\ \mathbb N^{\mathbb N}$ & Nonnegative integers and the space of sequences of such integers, with the product topology. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD719]{p.~\pageref*{ueD719}} \\
+$\text{analytic set}$ & Here a nonempty continuous image of Baire space, in the descriptive set theoretic sense. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD719]{p.~\pageref*{ueD719}} \\
+$G_\delta$ & A countable intersection of open sets. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD726]{p.~\pageref*{ueD726}} \\
+$A,\ g$ & The prescribed set of ergodic entropies and a continuous surjection from Baire space onto it. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD728]{p.~\pageref*{ueD728}} \\
+$C,\ f$ & Binary Cantor space and the upper semicontinuous surjection constructed on it. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD728]{p.~\pageref*{ueD728}} \\
+$s,\ s^-,\ [s]$ & A finite string of nonnegative integers, its parent and its cylinder. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD728]{p.~\pageref*{ueD728}} \\
+$b_s,\ a_s$ & Supremum on a cylinder and a recursively chosen member of $A$ above or equal to it. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD728]{p.~\pageref*{ueD728}} \\
+$a_\varnothing$ & Value assigned to the empty string, equal to the maximum of $A$. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD728]{p.~\pageref*{ueD728}} \\
+$x|n$ & Prefix of length $n$ of the infinite sequence $x$. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD733]{p.~\pageref*{ueD733}} \\
+$\mathcal P(C),\ e(p)$ & Probabilities on $C$ and the mean of $f$ under $p$. & \hyperref[analytic]{\S\ref*{analytic}} & \hyperref[ueD735]{p.~\pageref*{ueD735}} \\
+$L:S\to\R^m$ & Continuous affine vector of prescribed averages in Theorem C. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD746]{p.~\pageref*{ueD746}} \\
+$F:M\to\R^m$ & Smooth observable realizing the prescribed averages, with $m$ components. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD746]{p.~\pageref*{ueD746}} \\
+$a$ & Half the radius of an interior ball after an affine change of coordinates. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD753]{p.~\pageref*{ueD753}} \\
+$D_i,\ \tau$ & Rational scale factors tending to one and the positive rational parameter specifying them. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD753]{p.~\pageref*{ueD753}} \\
+$\theta_i$ & Fraction used to adjust the incidence matrix at step $i$. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD753]{p.~\pageref*{ueD753}} \\
+$\nu_w$ & An invariant law nearest to the empirical probability from the chosen extension of $w$. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD760]{p.~\pageref*{ueD760}} \\
+$d(\xi,\zeta)$ & Metric on arbitrary laws $\xi,\zeta$ on $X$, a weighted sum of window distances. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD760]{p.~\pageref*{ueD760}} \\
+$\xi_{[-k,k]},\ \|\cdot\|_{\rm TV}$ & Window marginal and total variation distance for two such distributions. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD760]{p.~\pageref*{ueD760}} \\
+$k$ & Radius of the coordinate window for comparing empirical measures. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD760]{p.~\pageref*{ueD760}} \\
+$\nu([w])$ & Mass of the input cylinder starting at coordinate zero with word $w$. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD767]{p.~\pageref*{ueD767}} \\
+$t_i(w)$ & Rational vector approximating $L(\nu_w)$. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD777]{p.~\pageref*{ueD777}} \\
+$Q_i$ & Positive rational stochastic matrix correcting $A_i$ to enforce the desired averages. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD787]{p.~\pageref*{ueD787}} \\
+$b(v)$ & Smooth function on the torus extending the values assigned at level-one word starts and zero at other phases. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD799]{p.~\pageref*{ueD799}} \\
+$F_0[v,s]$ & Smooth observable on the suspension manifold before multiplication by the height cutoff. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD799]{p.~\pageref*{ueD799}} \\
+$P_{T,F}(q)$ & Topological pressure for $T$ with scalar potential $\langle q,F\rangle$. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD809]{p.~\pageref*{ueD809}} \\
+$q,\ \langle q,F\rangle$ & Parameter vector and its Euclidean pairing with the vector of observables. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD809]{p.~\pageref*{ueD809}} \\
+$P:\R^m\to\R$ & Candidate pressure function on the whole parameter space. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD812]{p.~\pageref*{ueD812}} \\
+$u,\ v$ & Separating direction and slope of a supporting affine function. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD820]{p.~\pageref*{ueD820}} \\
+$\delta$ & Positive size of a perturbation of the parameter in the direction $u$. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD820]{p.~\pageref*{ueD820}} \\
+$K,\ (v,b)$ & Closure of slope and intercept pairs of all supporting planes, and a pair in this closure. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD822]{p.~\pageref*{ueD822}} \\
+$\Lip(P)$ & Lipschitz constant bounding the norms of all slopes. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD822]{p.~\pageref*{ueD822}} \\
+$\mathcal P(K)$ & Simplex of Borel probabilities on the compact space of pairs. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD822]{p.~\pageref*{ueD822}} \\
+$e(p),\ L(p)$ & Mean intercept and mean slope under a law on the set of supporting planes. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD822]{p.~\pageref*{ueD822}} \\
+$x_j$ & Enumeration without repetitions of the rationals in the unit interval. & \hyperref[pressure]{\S\ref*{pressure}} & \hyperref[ueD830]{p.~\pageref*{ueD830}} \\
+$t_j,\ P_j,\ K_j$ & Inverse temperatures, target pressures and required sets of equilibrium probabilities in the binary example. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD842]{p.~\pageref*{ueD842}} \\
+$0^{\mathbb Z},\ 1^{\mathbb Z}$ & Constant binary sequences. The symbol $\delta_x$ denotes the unit mass at $x$. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD842]{p.~\pageref*{ueD842}} \\
+$\sigma$ & Shift on the full binary sequence space in the two-temperature example. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD842]{p.~\pageref*{ueD842}} \\
+$\varphi,\ P_\sigma(t\varphi)$ & One continuous potential on the full shift and the pressure after scaling it by $t$. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD847]{p.~\pageref*{ueD847}} \\
+$\text{equilibrium state}$ & Invariant probability attaining the pressure as entropy plus the integral of the potential. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD847]{p.~\pageref*{ueD847}} \\
+$t,\ P$ & Inverse temperature and pressure on the axes of the two-point pressure diagram. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD847]{p.~\pageref*{ueD847}} \\
+$a=1/t$ & Reciprocal inverse temperature. The value zero selects maximizing averages. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD870]{p.~\pageref*{ueD870}} \\
+$L(p)$ & Average of the scalar potential with respect to the probability $p$. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD870]{p.~\pageref*{ueD870}} \\
+$h(p)$ & Given bounded affine upper semicontinuous function playing the role of entropy in Theorem D. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD879]{p.~\pageref*{ueD879}} \\
+$E$ & Compact set of nonnegative parameters $a$ for simultaneous prescription. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD879]{p.~\pageref*{ueD879}} \\
+$q_a,\ K_a$ & Prescribed maximum of $L+a h$ and its entire maximizing set. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD879]{p.~\pageref*{ueD879}} \\
+$\Gamma,\ D$ & Graph of the maximizing sets and their union in the simplex. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD879]{p.~\pageref*{ueD879}} \\
+$\text{face}$ & Convex subset containing the two endpoints of any open segment in the simplex meeting it. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD883]{p.~\pageref*{ueD883}} \\
+$\text{closed face}$ & A face closed in the topology of the simplex. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD883]{p.~\pageref*{ueD883}} \\
+$\operatorname*{arg\,max}$ & Set of all points attaining the indicated maximum. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD886]{p.~\pageref*{ueD886}} \\
+$b$ & Second parameter in the compatibility inequality. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD895]{p.~\pageref*{ueD895}} \\
+$u(p)$ & Concave lower semicontinuous upper bound for a candidate affine function. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD906]{p.~\pageref*{ueD906}} \\
+$c,\ \ell$ & Constant below all values of $u$ and the convex lower bound given by $u$ on $D$ and $c$ elsewhere. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD913]{p.~\pageref*{ueD913}} \\
+$\text{Edwards separation}$ & Existence of a continuous affine interpolant between the ordered convex and concave bounds. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD915]{p.~\pageref*{ueD915}} \\
+$x,\ L_x$ & Extreme point outside $D$ and a continuous affine interpolant strict there. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD917]{p.~\pageref*{ueD917}} \\
+$L$ & Convex combination of interpolants excluding all unintended extreme maximizers. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD921]{p.~\pageref*{ueD921}} \\
+$a_j,\ q_{a_j}$ & Reciprocal inverse temperature and pressure divided by the inverse temperature for the finite data. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD927]{p.~\pageref*{ueD927}} \\
+$t_j,\ P_j,\ K_j$ & Prescribed inverse temperature, pressure and face at the $j$-th point of a finite list. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD927]{p.~\pageref*{ueD927}} \\
+$j,\ k$ & Two distinct entries of the finite list in the strict inequality. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD927]{p.~\pageref*{ueD927}} \\
+$X,\ T,\ S$ & Compact metric state space, continuous map and invariant probability simplex in the representation lemma. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD940]{p.~\pageref*{ueD940}} \\
+$C(X,\R)$ & Continuous real functions with the uniform norm. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD940]{p.~\pageref*{ueD940}} \\
+$f$ & Real continuous function representing a prescribed affine functional by integration. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD940]{p.~\pageref*{ueD940}} \\
+$A,\ V$ & Averaging operator from functions to integrals on the invariant simplex, and its kernel. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD943]{p.~\pageref*{ueD943}} \\
+$\eta,\ |\eta|$ & Signed measure annihilating the kernel and its total variation measure. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD943]{p.~\pageref*{ueD943}} \\
+$f+V,\ C(X)/V$ & Coset of a continuous function and the quotient by the kernel of averaging. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD943]{p.~\pageref*{ueD943}} \\
+$C(S,\R)$ & Continuous real functions on the invariant probability simplex. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD943]{p.~\pageref*{ueD943}} \\
+$f$ & Continuous test function on the underlying compact space in the quotient argument. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD943]{p.~\pageref*{ueD943}} \\
+$\text{coboundary}$ & Difference of a continuous function and its composition with the map. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD943]{p.~\pageref*{ueD943}} \\
+$\text{Jordan parts}$ & Mutually singular positive measures whose difference is a given signed measure. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD943]{p.~\pageref*{ueD943}} \\
+$q_a=aP(1/a)$ & Scaled pressure at positive parameter $a$. & \hyperref[simultaneous]{\S\ref*{simultaneous}} & \hyperref[ueD953]{p.~\pageref*{ueD953}} \\
+$\phi,\ T,\ K_*$ & Rescaled flow, its time-one map and common support in the four-manifold. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD964]{p.~\pageref*{ueD964}} \\
+$\gamma$ & Common positive exponent of the rescaled time-one map for ergodic laws in a given realization. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD964]{p.~\pageref*{ueD964}} \\
+$s_j(D_x\phi_t)$ & A singular value of the derivative at $x$ of the time-$t$ map. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD967]{p.~\pageref*{ueD967}} \\
+$D_x\phi_t,\ j$ & Derivative of the time map at $x$ and index of a singular value. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD967]{p.~\pageref*{ueD967}} \\
+$\dim_H\mu,\ \dim_H K_*$ & Hausdorff dimension of a measure and of the common support. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD972]{p.~\pageref*{ueD972}} \\
+$\text{exact dimensional}$ & The ratio of log ball mass to log radius tends almost everywhere to the same value. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD972]{p.~\pageref*{ueD972}} \\
+$\delta$ & Allowed excess of the dimension of the common support above one. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD977]{p.~\pageref*{ueD977}} \\
+$\xi,\ \kappa$ & Ergodic base probability and limiting number of crossings per unit time. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD981]{p.~\pageref*{ueD981}} \\
+$\|D_xT^n\|$ & Operator norm of the derivative of the $n$-th iterate. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD989]{p.~\pageref*{ueD989}} \\
+$\text{generalized }u\text{-Gibbs}$ & Measure over one-dimensional disks supplied by the positive volume growth theorem cited here. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD989]{p.~\pageref*{ueD989}} \\
+$k=1$ & First exterior power in the criterion detecting expansion on a set of positive volume. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD989]{p.~\pageref*{ueD989}} \\
+$\text{positive volume}$ & Positive Riemannian measure on the ambient manifold. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD989]{p.~\pageref*{ueD989}} \\
+$b=\Lambda^N$ & Expansion factor for one symbolic step in the torus section. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD998]{p.~\pageref*{ueD998}} \\
+$c,C,C_0$ & Positive constants for separation, diameter and growth of the linear action. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD998]{p.~\pageref*{ueD998}} \\
+$n$ & Number of coordinates on each side of the origin for two matching codes. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD998]{p.~\pageref*{ueD998}} \\
+$[w_{-n}\ldots w_n]_{-n}$ & Cylinder corresponding to the indicated block with initial coordinate $-n$. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD1000]{p.~\pageref*{ueD1000}} \\
+$I_j,\ I_\infty$ & Negative log probability of the central letter conditional on $j$ predecessors, and its almost sure limit. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD1005]{p.~\pageref*{ueD1005}} \\
+$t$ & Threshold for the tail of the conditional information, measured in natural logarithms. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD1005]{p.~\pageref*{ueD1005}} \\
+$\text{Borel--Cantelli}$ & Events with summable probabilities occur only finitely often almost surely. & \hyperref[volume]{\S\ref*{volume}} & \hyperref[ueD1007]{p.~\pageref*{ueD1007}} \\
+$\text{physical measure}$ & Invariant probability giving the limiting empirical law on a set of positive volume, here on all of $M$. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1017]{p.~\pageref*{ueD1017}} \\
+$\phi^\delta,\ \phi^\delta_t$ & Smooth family of flows and their time maps. Parameter zero denotes the original flow. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1020]{p.~\pageref*{ueD1020}} \\
+$\text{Morse--Smale}$ & Here the nonwandering set consists of finitely many hyperbolic periodic orbits with transverse stable and unstable manifolds. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1020]{p.~\pageref*{ueD1020}} \\
+$\delta$ & Parameter of the smooth family. The zero parameter gives the original flow. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1020]{p.~\pageref*{ueD1020}} \\
+$P_T(f)$ & Topological pressure of a scalar potential $f$ for a map $T$. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1025]{p.~\pageref*{ueD1025}} \\
+$X$ & Lift of the gradient-like field from the quotient to $U$. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1031]{p.~\pageref*{ueD1031}} \\
+$h$ & Lift of the Morse function on the quotient, increasing along the lifted field off its zeros. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1031]{p.~\pageref*{ueD1031}} \\
+$\rho_\delta,\ b_0$ & Perturbed height speed and the even cutoff used to make all passages finite. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1033]{p.~\pageref*{ueD1033}} \\
+$m_\delta,\ P_\delta,\ A_\delta$ & Middle coordinate, exit coordinate and the involution given by reversing each perturbed passage. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1037]{p.~\pageref*{ueD1037}} \\
+$\mathcal D$ & Parameter and entrance pairs for which the passage finishes. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1037]{p.~\pageref*{ueD1037}} \\
+$\mathcal A$ & Involution on the domain of complete passages, leaving the parameter unchanged. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1042]{p.~\pageref*{ueD1042}} \\
+$V_\delta=m_\delta^*X$ & Field pulled back to entrance coordinates by the middle map. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1045]{p.~\pageref*{ueD1045}} \\
+$a_i,\ c_i$ & Symmetrized bumps and positive coefficients controlling derivatives in the parameter and space variables. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1045]{p.~\pageref*{ueD1045}} \\
+$W^\delta,\ W^\delta_s$ & Smoothly extended displacement field and its time-$s$ map. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1045]{p.~\pageref*{ueD1045}} \\
+$\psi_i$ & Smooth bump on the parameter domain used before symmetrization. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1045]{p.~\pageref*{ueD1045}} \\
+$R_\delta$ & Return to the seam before the collar change. Its square is the time-two displacement. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1054]{p.~\pageref*{ueD1054}} \\
+nonwandering point & Every neighborhood meets a forward image of itself at arbitrarily large times. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1058]{p.~\pageref*{ueD1058}} \\
+hyperbolic closed orbit & The derivative of a transverse return has no eigenvalue of modulus one. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1060]{p.~\pageref*{ueD1060}} \\
+transversality & At each intersection the two tangent spaces span the ambient tangent space. & \hyperref[ms]{\S\ref*{ms}} & \hyperref[ueD1060]{p.~\pageref*{ueD1060}} \\
+$\mathcal S,\ E,\ \overline E$ & Invariant laws at parameter zero, their ergodic members and the weak-star closure of those members. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1101]{p.~\pageref*{ueD1101}} \\
+$I_{\delta,t},\ L$ & Invariant laws at parameter $\delta$ and time $t$, and a finite upper bound for $|t|$. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1101]{p.~\pageref*{ueD1101}} \\
+Hausdorff distance & Least radius for which each compact set is contained in the closed neighborhood of the other, using a metric for weak-star convergence. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1101]{p.~\pageref*{ueD1101}} \\
+$m,\ j$ & Number of critical points downstairs and corresponding index of a closed orbit upstairs. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1102]{p.~\pageref*{ueD1102}} \\
+$a,\ b,\ r_0$ & Half-width of the central strip, smaller cutoff height and nonnegative function vanishing precisely on $K$. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1103]{p.~\pageref*{ueD1103}} \\
+$v,\ Y_s$ & Marked critical lift in the middle section and the time-$s$ flow of the horizontal field. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1103]{p.~\pageref*{ueD1103}} \\
+generic in both directions & Forward and backward time averages integrate all continuous tests against the same law. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1104]{p.~\pageref*{ueD1104}} \\
+$\omega_{j,\delta}$ & Normalized flow time on circle $j$ at parameter $\delta$. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1105]{p.~\pageref*{ueD1105}} \\
+$\nu_n,\ \nu,\ t_n,\ t_*$ & Sampled circle law and a subsequential limit, sampling time and limit of its absolute value. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1105]{p.~\pageref*{ueD1105}} \\
+$v_j,\ v_{jn},\ \lambda_{jn}$ & Original lift, its chosen displacement at stage $n$ and the corresponding target law. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1106]{p.~\pageref*{ueD1106}} \\
+$\delta_n$ & Parameter at stage $n$ where the marked orbits approximate the target laws. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1106]{p.~\pageref*{ueD1106}} \\
+$X_\delta$ & Lift of the gradient-like field after moving the marks at parameter $\delta$. & \hyperref[sel]{\S\ref*{sel}} & \hyperref[ueD1107]{p.~\pageref*{ueD1107}} \\
+\end{longtable}
+\endgroup
+\end{document}
