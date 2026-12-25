@@ -1,5 +1,7 @@
 # Unique ergodicity and positive entropy in dimension four
 
+Zenodo: [doi:10.5281/zenodo.25544308](https://doi.org/10.5281/zenodo.25544308) (all versions).
+
 Joshua Paik and Yitzchak Shmalo · 22 December 2026
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Notation links](main.notation.json)
